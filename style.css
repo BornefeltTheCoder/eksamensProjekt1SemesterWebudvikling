@@ -11,12 +11,41 @@
   --color-header-text: #34454C;
 }
 
+/* Hele siden: skrifttype, baggrund og tekstfarve */
 body {
   margin: 0;
   font-family: "Inter", sans-serif;
+  background: #F2F7F4;
+  color: #37444B;
 }
 
-/* header */
+/* ---------- Layout ---------- */
+
+/* Sidebar og indhold side om side */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Hovedindholdet fylder resten af bredden */
+main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Stierne i to kolonner, centreret */
+.stier {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 16px auto;
+  padding: 0 2rem;
+}
+
+/* ---------- Header og statusstribe ---------- */
+
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -29,7 +58,6 @@ body {
 .header-text h1 { margin: 0; }
 .header-text p  { margin: 0.25rem 0; }
 
-/* lysegrøn status stribe/feedback stribe */
 .status-bar {
   display: flex;
   align-items: center;
@@ -47,7 +75,8 @@ body {
   text-overflow: ellipsis;
 }
 
-/* basis knap */
+/* ---------- Knapper ---------- */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -62,7 +91,6 @@ body {
   cursor: pointer;
 }
 
-/* knap varianter */
 .btn--primary   { background-color: var(--color-primary);   color: white; }
 .btn--secondary { background-color: var(--color-secondary); color: white; }
 
@@ -89,20 +117,96 @@ body {
   cursor: not-allowed;
 }
 
+/* ---------- Sidebar ---------- */
 
-
-
-
-
-
-main {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  max-width: 1000px;
-  margin-bottom: 16px;
-  gap: 10px;
-margin: 0 auto;
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  min-height: 100vh;
+  background: #37444B;
+  color: white;
+  display: flex;
+  flex-direction: column;
 }
+
+.sidebar-top {
+  background: #2B363C;
+  padding: 24px;
+}
+
+.sidebar-top p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.sidebar-top .logo {
+  margin-bottom: 6px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.sidebar-top a { color: white; }
+
+/* Navigationen skubber "Farmen i alt" ned i bunden */
+nav { flex: 1; }
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stald {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #2B363C;
+  color: white;
+  text-decoration: none;
+}
+
+.stald:hover { background: #42515A; }
+
+.stald:focus-visible {
+  outline: 3px solid #A3CFAD;
+  outline-offset: -3px;
+}
+
+.stald[aria-current="true"] { background: #566A74; }
+
+.stald img { width: 56px; }
+
+.stald h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.stald p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.farm-tal {
+  background: #2B363C;
+  padding: 20px 24px;
+}
+
+.farm-tal h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.farm-tal p {
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.farm-tal span { font-weight: bold; }
+
+/* ---------- Stier ---------- */
 
 .sti-liste {
   list-style: none;
@@ -119,9 +223,7 @@ margin: 0 auto;
   flex-wrap: wrap;
 }
 
-.sti-so-navn {
-  flex: 1;
-}
+.sti-so-navn { flex: 1; }
 
 .sti-knap {
   min-height: 44px;
@@ -138,13 +240,16 @@ margin: 0 auto;
   border-color: #3f7d2b;
 }
 
-.sti-knap-afgang {
-  color: #9a3412;
-}
+.sti-knap-afgang { color: #9a3412; }
 
 .sti-knap:focus-visible {
   outline: 3px solid #34454c;
   outline-offset: 2px;
+}
+
+.sti-knap-bekræft {
+  background: #34454c;
+  color: white;
 }
 
 .sti-kort {
@@ -152,7 +257,7 @@ margin: 0 auto;
   border: 1px solid #ccc;
   border-radius: 8px;
   background: white;
-  font-family: Inter, sans-serif; 
+  font-family: Inter, sans-serif;
 }
 
 .sti-top {
@@ -201,146 +306,4 @@ margin: 0 auto;
   min-height: 44px;
   margin-top: 4px;
   font: inherit;
-}
-
-.sti-knap-bekræft {
-  background: #34454c;
-  color: white;
-}
-
-
-
-
-
-/* Hele siden: skrifttype, baggrund og tekstfarve */
-body {
-  margin: 0;
-  font-family: "Inter", sans-serif;
-  background: #F2F7F4;
-  color: #37444B;
-}
-
-/* Ramme om sidebar og indhold, så de står ved siden af hinanden */
-.layout {
-  display: flex;
-}
-
-/* Hovedindholdet fylder resten af bredden */
-main {
-  flex: 1;
-}
-
-/* Sidebaren til venstre */
-.sidebar {
-  width: 300px;
-  min-height: 100vh;
-  background: #37444B;
-  color: white;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Toppen af sidebaren med logo og bruger */
-.sidebar-top {
-  background: #2B363C;
-  padding: 24px;
-}
-
-/* Tekst i toppen af sidebaren */
-.sidebar-top p {
-  margin: 0;
-  font-size: 13px;
-}
-
-/* Logoet "Sofarm" */
-.sidebar-top .logo {
-  margin-bottom: 6px;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-/* "Log ud"-linket */
-.sidebar-top a {
-  color: white;
-}
-
-/* Navigationen fylder den ledige højde og skubber "Farmen i alt" ned i bunden */
-nav {
-  flex: 1;
-}
-
-/* Listen af stalde uden prikker og indrykning */
-nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Én stald i listen */
-.stald {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 14px 24px;
-  border-bottom: 1px solid #2B363C;
-  color: white;
-  text-decoration: none;
-}
-
-/* Stald når musen er over den */
-.stald:hover {
-  background: #42515A;
-}
-
-/* Stald når den er valgt med tastaturet */
-.stald:focus-visible {
-  outline: 3px solid #A3CFAD;
-  outline-offset: -3px;
-}
-
-/* Den valgte stald */
-.stald[aria-current="true"] {
-  background: #566A74;
-}
-
-/* Ladeikonet */
-.stald img {
-  width: 56px;
-}
-
-/* Staldens navn */
-.stald h2 {
-  margin: 0;
-  font-size: 17px;
-}
-
-/* Antal søer og stier under navnet */
-.stald p {
-  margin: 4px 0 0;
-  font-size: 14px;
-}
-
-/* Boksen "Farmen i alt" nederst i sidebaren */
-.farm-tal {
-  background: #2B363C;
-  padding: 20px 24px;
-}
-
-/* Overskriften "Farmen i alt" */
-.farm-tal h2 {
-  margin: 0 0 10px;
-  font-size: 15px;
-}
-
-/* Hver linje med tekst til venstre og tal til højre */
-.farm-tal p {
-  margin: 0 0 8px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-}
-
-/* Tallene i "Farmen i alt" */
-.farm-tal span {
-  font-weight: bold;
 }

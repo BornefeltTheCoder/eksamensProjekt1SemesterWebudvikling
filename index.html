@@ -6,25 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sofarm</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <!--selve headeren med staldnavn, sti-information og tilføj so knap-->
-  <header class="site-header">
-    <div class="header-text">
-      <h1>Løbestald</h1>
-      <p>6 stier • 12 ud af 24 optaget</p>
-    </div>
-    <button class="btn btn--primary">+ Tilføj so</button>
-  </header>
-
-  <!--lysegrøn bar til display af information om hændelse-->
-  <div class="status-bar" role="status">
-    <p>✓ So 2011 er flyttet fra Gyltestald · G1 til Løbestald · L3</p>
-  </div>
-
   <div class="layout">
 
     <aside class="sidebar">
@@ -82,13 +69,25 @@
       </section>
     </aside>
 
-   
+    <main>
+      <header class="site-header">
+        <div class="header-text">
+          <h1>Løbestald</h1>
+          <p>6 stier • 12 ud af 24 optaget</p>
+        </div>
+        <button class="btn btn--primary">+ Tilføj so</button>
+      </header>
+
+      <div class="status-bar" role="status">
+        <p>✓ So 2011 er flyttet fra Gyltestald · G1 til Løbestald · L3</p>
+      </div>
+
+      <section class="stier" id="test">
+        <!-- stierne kommer her -->
+      </section>
+    </main>
 
   </div>
-
-  <main id="test">
-
-  </main>
 
   <script src="script.js"></script>
   <script type="module" src="test.js"></script>
