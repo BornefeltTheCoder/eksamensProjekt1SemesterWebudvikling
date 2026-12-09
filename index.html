@@ -12,12 +12,23 @@
 </head>
 
 <body>
+
+  <dialog id="lock-screen">
+    <div class="modal-content">
+      <h2>Registrer dig her</h2>
+      <p>Indtast venligst et brugernavn.</p>
+      <input id="input-field" type="text">
+      <p id="warning-text"></p>
+      <button id="unlock-btn">Bekræft</button>
+    </div>
+  </dialog>
+
   <div class="layout">
 
     <aside class="sidebar">
       <header class="sidebar-top">
         <p class="logo">Sofarm</p>
-        <p>Logget ind som Mette · <a href="#" id="log-ud">Log ud</a></p>
+        <p>Logget ind som <span id="bruger-navn"></span> <a href="#" id="log-ud">Log ud</a></p>
       </header>
 
       <nav>

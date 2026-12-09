@@ -6,74 +6,7 @@ const fs = require("fs");
 //opretter en server, som kan håndtere requests req = forespørgsler fra klienten, res = svar tilbage til klienten
 const server = http.createServer(async function (req, res) {
 
- // Hent HTML - 
-    if (req.url === "/") {
-
-        fs.readFile("index.html", function (error, data) {
-
-            if (error) {
-                res.writeHead(404);
-                res.end("Filen blev ikke fundet.");
-                return;
-            }
-
-            res.writeHead(200, { "Content-Type": "text/html" });
-            res.end(data);
-
-        });
-    }
-
- else if (req.url === "/script.js") {
-
-        fs.readFile("script.js", function (error, data) {
-
-            if (error) {
-                res.writeHead(404);
-                res.end("Filen blev ikke fundet.");
-                return;
-            }
-
-            res.writeHead(200, { "Content-Type": "text/javascript" });
-            res.end(data);
-
-        });
-    }
-
-    // Hent CSS
-    else if (req.url === "/style.css") {
-
-        fs.readFile("style.css", function (error, data) {
-
-            if (error) {
-                res.writeHead(404);
-                res.end("Filen blev ikke fundet.");
-                return;
-            }
-
-            res.writeHead(200, { "Content-Type": "text/css" });
-            res.end(data);
-
-        });
-    }
-
-     // Hent billeder fra images-mappen
-    else if (req.url.startsWith("/images/")) {
- 
-        fs.readFile("." + req.url, function (error, data) {
- 
-            if (error) {
-                res.writeHead(404);
-                res.end("Filen blev ikke fundet.");
-                return;
-            }
- 
-            res.writeHead(200, { "Content-Type": "image/png" });
-            res.end(data);
- 
-        });
-    }
-
-// BRUGER REGISTRERING
+    // BRUGER REGISTRERING
 
     // Tjekker om både adressen og metode passer.
     if (req.url === "/registrer" && req.method === "POST") {
@@ -134,8 +67,82 @@ const server = http.createServer(async function (req, res) {
 
         return;
     } 
-});
 
+
+ // Hent HTML - 
+    if (req.url === "/") {
+
+        fs.readFile("index.html", function (error, data) {
+
+            if (error) {
+                res.writeHead(404);
+                res.end("Filen blev ikke fundet.");
+                return;
+            }
+
+            res.writeHead(200, { "Content-Type": "text/html" });
+            res.end(data);
+
+        });
+    }
+
+    //Ændret fra: else if (req.url === "/script.js") { til
+ else if (["/script.js", "/sti.js", "/classes.js", "/test.js"].includes(req.url)) {
+
+
+        fs.readFile("." + req.url, function (error, data) {
+
+            if (error) {
+                res.writeHead(404);
+                res.end("Filen blev ikke fundet.");
+                return;
+            }
+
+            res.writeHead(200, { "Content-Type": "text/javascript" });
+            res.end(data);
+
+        });
+    }
+
+    // Hent CSS
+    else if (req.url === "/style.css") {
+
+        fs.readFile("style.css", function (error, data) {
+
+            if (error) {
+                res.writeHead(404);
+                res.end("Filen blev ikke fundet.");
+                return;
+            }
+
+            res.writeHead(200, { "Content-Type": "text/css" });
+            res.end(data);
+
+        });
+    }
+
+     // Hent billeder fra images-mappen
+    else if (req.url.startsWith("/images/")) {
+ 
+        fs.readFile("." + req.url, function (error, data) {
+ 
+            if (error) {
+                res.writeHead(404);
+                res.end("Filen blev ikke fundet.");
+                return;
+            }
+ 
+            res.writeHead(200, { "Content-Type": "image/png" });
+            res.end(data);
+ 
+        });
+    }
+
+    else {
+        res.writeHead(404);
+        res.end("Siden blev ikke fundet.")
+    }
+});
 // Start serveren
 server.listen(3000, function () {
     console.log("Serveren kører på http://localhost:3000");

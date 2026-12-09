@@ -9,6 +9,9 @@
   --color-header-bg: #B5DECC;
   --color-header-bg-soft: rgb(181 222 204 / 50%);
   --color-header-text: #34454C;
+  --dialog-background: #FFFFFF;
+  --dialog-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  --dialog-backdrop: rgba(0, 0, 0, 0.7);
 }
 
 /* Hele siden: skrifttype, baggrund og tekstfarve */
@@ -306,4 +309,35 @@ nav ul {
   min-height: 44px;
   margin-top: 4px;
   font: inherit;
+}
+
+/* DIALOG */
+
+dialog {
+  padding: 4rem;
+  border: none;
+  border-radius: 8px;
+  box-shadow: var(--dialog-shadow);
+  background: var(--dialog-background);
+  color: var(--text-color);
+  max-width: 400px;
+  min-width: 250px;
+  text-align: center;
+  margin: auto;
+}
+
+dialog[open] {
+  display: flex;
+}
+
+dialog h2,
+dialog p {
+  padding: .5rem 0;
+}
+
+/* STYLING AF DEN LÅSTE BAGGRUND */
+
+dialog::backdrop {
+  background-color: var(--dialog-backdrop);
+  backdrop-filter: blur(5px);
 }
