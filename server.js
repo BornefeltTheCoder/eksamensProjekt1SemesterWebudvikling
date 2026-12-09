@@ -1,7 +1,9 @@
 // http giver os mulighed for at lave en server
 const http = require("http");
-//fs giver os mulighed for at læse filer som vores javascript, html og css
+// fs giver os mulighed for at læse filer som vores javascript, html og css
 const fs = require("fs");
+// Henter funktionerne til at læse og gemme farmen i farm-data.json
+const database = require("./database.js");
 
 //opretter en server, som kan håndtere requests req = forespørgsler fra klienten, res = svar tilbage til klienten
 const server = http.createServer(async function (req, res) {
@@ -68,7 +70,6 @@ const server = http.createServer(async function (req, res) {
         return;
     } 
 
-
  // Hent HTML - 
     if (req.url === "/") {
 
@@ -87,8 +88,7 @@ const server = http.createServer(async function (req, res) {
     }
 
     //Ændret fra: else if (req.url === "/script.js") { til
- else if (["/script.js", "/sti.js", "/classes.js", "/test.js"].includes(req.url)) {
-
+    else if (["/script.js", "/sti.js", "/classes.js", "/test.js"].includes(req.url)) {
 
         fs.readFile("." + req.url, function (error, data) {
 
@@ -138,11 +138,19 @@ const server = http.createServer(async function (req, res) {
         });
     }
 
+    // Send hele farmen til klienten
+    else if (req.url === "/farm" && req.method === "GET") {
+        const farm = database.hentFarm();
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(farm));
+    }
+
     else {
         res.writeHead(404);
         res.end("Siden blev ikke fundet.")
     }
 });
+
 // Start serveren
 server.listen(3000, function () {
     console.log("Serveren kører på http://localhost:3000");
