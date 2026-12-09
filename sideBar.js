@@ -1,38 +1,32 @@
-import { farm } from "./farm.js";
+//sidebar.js står for at tegne sidebaren og vise en liste over stalde samt- farmens nøgletal. sidebaren gemmer ikke nogen data, den viser kun hvad der er i farmen. Den kaldes fra main.js
 
-//variable som styrer hvilken stald brugeren har valgt (null = ingen valgt)
-let aktivStald = null;
-
-//function som gemmer den valgte Stald og tegner sidebaren igen så hover/markering opdateres
-function valgtStald(staldNavn) {
-    aktivStald = staldNavn;
-    visStalde();
+//tegner sidebaren med stalde og farmens nøgletal. vedKlik er main.js' funktion som kaldes ved klik på en stald i sidebaren.
+export function visSidebar(tilstand, aktivStald, vedKlik) {
+    visStalde(tilstand.stalde, aktivStald, vedKlik);
+    visTotal(tilstand.total);
 }
 
-//bygger listen af stalde i sidebaren ud fra farmens aktuelle tilstand (skal hente JSON data senere)
-function visStalde(){
-
+//funktion som bygger listen af stalde udfra de data main.js sender.
+function visStalde(stalde, aktivStald, vedKlik) {
     const sidebarListe = document.querySelector("#sidebar-nav ul");
-    const tilstand = farm.tilstand();
 
-    //tømmer listen først for at undgå duplikater når vi tegner den igen.
+    //tømmer listen for indhold, så de ikke bliver tilføjet flere gange
     sidebarListe.innerHTML = "";
 
-    
-    for(const stald of tilstand.stalde){
-
-        //opretter li med et link per stald.
+    //opretter et li Element med et link for hver stald i farmen.
+    for(const stald of stalde){
         const listedElemenet = document.createElement("li");
         const staldLink  = document.createElement("a");
         
         staldLink.href = "#"
         staldLink.className = "stald"
 
-        //tjekker og markere den aktive stald.
+        //markere den valgte stald visuelt (aktiv) og for skærmlæseren (aria-current)
         if(stald.navn === aktivStald){
             staldLink.setAttribute("aria-current", "true");
             staldLink.classList.add("active");
         }
+
         //indholdet i linket - icon, staldnavn og nøgletal.
         staldLink.innerHTML = `
             <img src="images/lade.png" alt="ladeLogo">
@@ -41,10 +35,11 @@ function visStalde(){
                 <p>${stald.antalSoer}/${stald.kapacitet} søer · ${stald.antalStier} stier</p>
             </div>
         `;
-        //click event som fanger når brugeren klikker på en stald og kalder valgtStald funktionen.
+
+        //Ved klik: stopper browserens default (scroll til toppen) og kalder main.js' funktion vedKlik med staldens navn som argument.
         staldLink.addEventListener("click", function(event){
             event.preventDefault();
-            valgtStald(stald.navn);
+            vedKlik(stald.navn);
         });
 
         listedElemenet.appendChild(staldLink);
@@ -52,4 +47,13 @@ function visStalde(){
     }
 }
 
-visStalde();
+//funktion som udfylder "farmen i alt" nederes i sidebaren med totalerne fra tilstand() i farm.js. 
+//Den kaldes fra visSidebar() som main.js kalder når der skal opdateres UI.
+  function visTotal(total) {
+        document.querySelector("#farm-tal").innerHTML = `
+            <h2>Farm i alt</h2>
+            <p> Antal søer <strong> ${total.antalSoer}</strong> </p>
+            <p> Antal stier <strong>${total.antalStier}</strong></p>
+            <p> Kapacitet <strong>${total.ledigePladser}</strong></p>
+        `;
+    } 

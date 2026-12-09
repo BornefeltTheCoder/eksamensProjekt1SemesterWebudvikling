@@ -85,6 +85,7 @@ export function soRække(so) {
   <button type = "button" class="sti-knap sti-knap-flyt"
           data-handling="flyt" data-so-id="${so.id}" aria-expanded="false"
           aria-label="Flyt so ${so.id}"> ⇄ Flyt</button>
+
   <button type = "button" class="sti-knap sti-knap-afgang"
         data-handling="afgang" data-so-id="${so.id}"
         aria-label="Afgang for so ${so.id}">Afgang</button>
@@ -111,32 +112,69 @@ export function soRække(so) {
 // 1) Find søerne i netop denne sti.
 //    En so tæller med, hvis den er aktiv OG står i denne stald OG i dette sti-nummer.
 //    (Her sammenlignes der på stald og sti, ikke på id.)
-export function stiKort(stald, stiNr, soer) {
-  const soerISti = soer.filter(so =>
-    so.status === "aktiv" && so.stald === stald.navn && so.sti === stiNr
-  );
 
-  // Regn tal ud til overskriften.
-  const antal = soerISti.length;
-  const fuld = antal >= stald.stiKapacitet;
+//---------------NEW VERSION------------------
 
-   // 3) Lav stiens navn: første bogstav i staldens navn + nummer.
-  //    "løbestald" + 4  ->  "L4"
-  const stiNavn = stald.navn[0].toUpperCase() + stiNr;
+//kortet for 1 sti. Sti kommer fra tilstand() og indeholder allerede sine søer
+export function stiKort(staldNavn, sti){
+  const fuld = sti.antal >= sti.kapacitet;
 
+  //kort funktion som laver stiens navn: første bogstav i staldens navn + nummer.
+  //fx "løbestald" + 4  ->  "L4"
+  const stiNavn = staldNavn[0].toUpperCase() + sti.nr;
   return `
- <section class="sti-kort">
-    <header class="sti-top">
-      <h2>Sti ${stiNavn}</h2>
-      <span class="${fuld ? "sti-fuld" : ""}">
-        ${fuld ? "Fuld · " : ""}${antal}/${stald.stiKapacitet}${fuld ? "" : " søer"}
-      </span>
-    </header>
-    ${antal === 0
-      ? `<p>Ingen søer i stien</p>`
-      : `<ul class="sti-liste">${soerISti.map(soRække).join("")}</ul>`} 
+    <section class="sti-kort">
+      <header class="sti-top">
+        <h2>Sti ${stiNavn}</h2>
+          <span class="${fuld ? "sti-fuld" : ""}">
+            ${fuld ? "Fuld · " : ""}${sti.antal}/${sti.kapacitet}${fuld ? "" : " søer"}
+          </span>
+      </header> 
+      ${sti.antal === 0 ? `<p>Ingen søer i stien</p>`: `<ul class="sti-liste">${sti.soer.map(soRække).join("")}</ul>`}
   </section>
-`
+  `;
+}
+//-----------------------------------------------
+
+//---------------OLD VERSION------------------
+// export function stiKort(stald, stiNr, soer) {
+//   const soerISti = soer.filter(so =>
+//     so.status === "aktiv" && so.stald === stald.navn && so.sti === stiNr
+//   );
+
+//   // Regn tal ud til overskriften.
+//   const antal = soerISti.length;
+//   const fuld = antal >= stald.stiKapacitet;
+
+//    // 3) Lav stiens navn: første bogstav i staldens navn + nummer.
+//   //    "løbestald" + 4  ->  "L4"
+//   const stiNavn = stald.navn[0].toUpperCase() + stiNr;
+
+//   return `
+//  <section class="sti-kort">
+//     <header class="sti-top">
+//       <h2>Sti ${stiNavn}</h2>
+//       <span class="${fuld ? "sti-fuld" : ""}">
+//         ${fuld ? "Fuld · " : ""}${antal}/${stald.stiKapacitet}${fuld ? "" : " søer"}
+//       </span>
+//     </header>
+//     ${antal === 0
+//       ? `<p>Ingen søer i stien</p>`
+//       : `<ul class="sti-liste">${soerISti.map(soRække).join("")}</ul>`} 
+//   </section>
+// `
+// }
+//----------------------------------------------------------------------
+
+
+//funktion som viser den valgte stald: finder den i tilstand() og tegner alle dens stier med stiKort(). samt staldens titler og undertitler.
+export function visStald(tilstand, staldNavn) {
+  const stald = tilstand.stalde.find(s => s.navn === staldNavn);
+
+  document.querySelector("#stald-title").textContent =stald.navn;
+  document.querySelector("#stald-undertitel").textContent = `${stald.antalStier} stier · ${stald.antalSoer}/${stald.kapacitet} søer`;
+
+  document.querySelector("#sti-container").innerHTML = stald.stier.map(sti => stiKort(stald.navn, sti)).join("");
 }
 
 // Åbner og lukker boksen når man klikker på flyt

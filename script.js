@@ -1,88 +1,88 @@
-// ---------- BRUGERREGISTRERING (dialog) ----------
-// NYT: Erstatter den gamle registrerings-formular. Dialogen (#lock-screen) står i index.html.
+// // ---------- BRUGERREGISTRERING (dialog) ----------
+// // NYT: Erstatter den gamle registrerings-formular. Dialogen (#lock-screen) står i index.html.
 
-const lockScreen = document.getElementById("lock-screen");
-const unlockBtn = document.getElementById("unlock-btn");
-const inputField = document.getElementById("input-field");
-const warningText = document.getElementById("warning-text");
-const loginBtn = document.getElementById("login-btn");
-
-
-// NYT: Dialogen vises kun, hvis brugeren IKKE allerede har et navn gemt i localStorage.
-// showModal() låser baggrunden (show() gør ikke).
-if (!localStorage.getItem("brugernavn")) {
-  lockScreen.showModal();
-}
-
-// NYT: Forhindrer, at dialogen lukkes med Escape-tasten.
-lockScreen.addEventListener("cancel", (e) => e.preventDefault());
-
-function hentNavnFraFelt() {
-  const brugernavn = inputField.value.trim();
-
-  if (brugernavn === "") {
-    warningText.textContent = "Du skal skrive et brugernavn";
-    return null;
-  }
-  return brugernavn;
-}
+// const lockScreen = document.getElementById("lock-screen");
+// const unlockBtn = document.getElementById("unlock-btn");
+// const inputField = document.getElementById("input-field");
+// const warningText = document.getElementById("warning-text");
+// const loginBtn = document.getElementById("login-btn");
 
 
-// NYT: Når brugeren trykker på "Bekræft", tjekkes navnet og sendes til serveren.
-unlockBtn.addEventListener("click", () => {
-  const brugernavn = hentNavnFraFelt();
+// // NYT: Dialogen vises kun, hvis brugeren IKKE allerede har et navn gemt i localStorage.
+// // showModal() låser baggrunden (show() gør ikke).
+// if (!localStorage.getItem("brugernavn")) {
+//   lockScreen.showModal();
+// }
 
-  if (brugernavn) sendBruger("/registrer", brugernavn)
-});
+// // NYT: Forhindrer, at dialogen lukkes med Escape-tasten.
+// lockScreen.addEventListener("cancel", (e) => e.preventDefault());
 
-loginBtn.addEventListener("click", () => {
-  const brugernavn = hentNavnFraFelt();
-  if (brugernavn) sendBruger("/login", brugernavn)
-});
+// function hentNavnFraFelt() {
+//   const brugernavn = inputField.value.trim();
 
-async function sendBruger(url, brugernavn) {
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ brugernavn: brugernavn })
-    });
+//   if (brugernavn === "") {
+//     warningText.textContent = "Du skal skrive et brugernavn";
+//     return null;
+//   }
+//   return brugernavn;
+// }
 
-    const data = await response.json();
 
-    if (!response.ok) {
-      warningText.textContent = data.besked;
-      return;
-    }
+// // NYT: Når brugeren trykker på "Bekræft", tjekkes navnet og sendes til serveren.
+// unlockBtn.addEventListener("click", () => {
+//   const brugernavn = hentNavnFraFelt();
 
-    localStorage.setItem("brugernavn", data.brugernavn || brugernavn);
-    warningText.textContent = "";
-    inputField.value = "";
-    lockScreen.close();
-    visBrugernavn();
+//   if (brugernavn) sendBruger("/registrer", brugernavn)
+// });
 
-  } catch (error) {
-    console.error("Fejl ved kontankt til serveren", error);
-    warningText.textContent = "Kunne ikke kontakte serveren.";
-  }
-}
+// loginBtn.addEventListener("click", () => {
+//   const brugernavn = hentNavnFraFelt();
+//   if (brugernavn) sendBruger("/login", brugernavn)
+// });
 
-  // Navn gemt på skærmen
+// async function sendBruger(url, brugernavn) {
+//   try {
+//     const response = await fetch(url, {
+//       method: "POST",
+//       headers: { "Content-Type": "application/json" },
+//       body: JSON.stringify({ brugernavn: brugernavn })
+//     });
 
-  const brugerNavnEl = document.getElementById("bruger-navn");
+//     const data = await response.json();
 
-  function visBrugernavn() {
-    brugerNavnEl.textContent = localStorage.getItem("brugernavn") || "";
-  }
+//     if (!response.ok) {
+//       warningText.textContent = data.besked;
+//       return;
+//     }
 
-      visBrugernavn();
+//     localStorage.setItem("brugernavn", data.brugernavn || brugernavn);
+//     warningText.textContent = "";
+//     inputField.value = "";
+//     lockScreen.close();
+//     visBrugernavn();
 
-  // LOG UD
+//   } catch (error) {
+//     console.error("Fejl ved kontankt til serveren", error);
+//     warningText.textContent = "Kunne ikke kontakte serveren.";
+//   }
+// }
 
-  const logUd = document.getElementById("log-ud");
+//   // Navn gemt på skærmen
 
-  logUd.addEventListener("click", (e) => {
-    e.preventDefault();
-    localStorage.removeItem("brugernavn")
-    location.reload();
-});
+//   const brugerNavnEl = document.getElementById("bruger-navn");
+
+//   function visBrugernavn() {
+//     brugerNavnEl.textContent = localStorage.getItem("brugernavn") || "";
+//   }
+
+//       visBrugernavn();
+
+//   // LOG UD
+
+//   const logUd = document.getElementById("log-ud");
+
+//   logUd.addEventListener("click", (e) => {
+//     e.preventDefault();
+//     localStorage.removeItem("brugernavn")
+//     location.reload();
+// });
