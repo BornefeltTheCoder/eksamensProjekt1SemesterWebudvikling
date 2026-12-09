@@ -1,5 +1,39 @@
-// Laver boksen hvor man vælger hvor soen skal flyttes hen.
-// Boksen er skjult indtil man klikker på flyt.
+// Denne fil laver HTML'en til stierne og søerne.
+// Den indeholder INGEN data selv. Den får data ind som parametre
+// (en stald, et sti-nummer og en liste af søer) og returnerer HTML
+// som tekst (template strings med backticks ` `).
+//
+// Opbygning, fra mindst til størst:
+//
+//   flytPanel(so)      -> boksen, hvor man vælger, hvor soen skal flyttes hen
+//   soRække(so)        -> én so i listen (navn, id, Flyt- og Afgang-knap)
+//                         + dens flytPanel
+//   stiKort(...)       -> ét kort for én sti, fx "Sti L4", med alle søer
+//                         i stien (bygget af soRække'er)
+//
+//   aktiverFlytKnapper -> gør Flyt-knapperne klikbare (åbner/lukker panelet)
+//
+// Funktioner med "export" foran kan importeres i andre filer (fx test.js).
+// flytPanel har ikke export, fordi den kun bruges her i filen.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// flytPanel(so)
+// Laver boksen, hvor man vælger, hvor soen skal flyttes hen.
+// Boksen starter skjult (attributten "hidden") og vises først,
+// når man klikker på "Flyt" (se aktiverFlytKnapper nederst).
+//
+// Parameter:
+//   so - et so-objekt, fx { id: 1702, navn: "Gerda", ... }
+//
+// Returnerer: HTML som tekst.
+//
+// NB: Valgmulighederne i de to <select> er skrevet fast ind lige nu
+// (Drægtighedsstald, D5, D6). De skal senere laves ud fra de rigtige
+// stalde, og hvor mange ledige pladser der er i hver sti.
+// ---------------------------------------------------------------------
+
 function flytPanel(so) {
   return `
 
@@ -30,8 +64,20 @@ function flytPanel(so) {
   `
 }
 
-
-// Viser information omkring soen, som navn og id. Og afgang / flyt knap.
+// ---------------------------------------------------------------------
+// soRække(so)
+// Laver én række (<li>) for én so: id, navn, en Flyt-knap,
+// en Afgang-knap og soens (skjulte) flytPanel.
+//
+// Parameter:
+//   so - et so-objekt
+//
+// Returnerer: HTML som tekst.
+//
+// Vigtigt: Knapperne OG panelet ligger inde i den SAMME <li class="sti-so">.
+// Det er det, aktiverFlytKnapper bruger til at finde det rigtige panel,
+// når man klikker på en Flyt-knap.
+// ---------------------------------------------------------------------
 export function soRække(so) {
   return `
   <li class="sti-so">
@@ -48,14 +94,34 @@ export function soRække(so) {
   `;
 }
 
-// Laver kortet for en sti fx. "Sti L4"
+// ---------------------------------------------------------------------
+// stiKort(stald, stiNr, soer)
+// Laver kortet for ÉN sti, fx "Sti L4": overskrift, antal søer,
+// og en liste med de søer, der står i netop den sti.
+//
+// Parametre:
+//   stald  - et stald-objekt, fx { navn: "løbestald", antalStier: 6, stiKapacitet: 4 }
+//            (her bruges kun navn og stiKapacitet)
+//   stiNr  - nummeret på stien, fx 4
+//   soer   - listen med ALLE søer. Funktionen finder selv dem, der hører til stien.
+//
+// Returnerer: HTML som tekst.
+// --------------------------------------------------------------------- 
+
+// 1) Find søerne i netop denne sti.
+//    En so tæller med, hvis den er aktiv OG står i denne stald OG i dette sti-nummer.
+//    (Her sammenlignes der på stald og sti, ikke på id.)
 export function stiKort(stald, stiNr, soer) {
   const soerISti = soer.filter(so =>
     so.status === "aktiv" && so.stald === stald.navn && so.sti === stiNr
   );
 
+  // Regn tal ud til overskriften.
   const antal = soerISti.length;
   const fuld = antal >= stald.stiKapacitet;
+
+   // 3) Lav stiens navn: første bogstav i staldens navn + nummer.
+  //    "løbestald" + 4  ->  "L4"
   const stiNavn = stald.navn[0].toUpperCase() + stiNr;
 
   return `

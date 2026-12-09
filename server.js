@@ -1,149 +1,193 @@
-// // http giver os mulighed for at lave en server
-// const http = require("http");
-// //fs giver os mulighed for at læse filer som vores javascript, html og css
-// const fs = require("fs");
+// http giver os mulighed for at lave en server
+const http = require("http");
+//fs giver os mulighed for at læse filer som vores javascript, html og css
+const fs = require("fs");
 
-// //opretter en server, som kan håndtere requests req = forespørgsler fra klienten, res = svar tilbage til klienten
-// const server = http.createServer(async function (req, res) {
+//opretter en server, som kan håndtere requests req = forespørgsler fra klienten, res = svar tilbage til klienten
+const server = http.createServer(async function (req, res) {
 
-//     // BRUGER REGISTRERING
+    // BRUGER REGISTRERING
 
-//     // Tjekker om både adressen og metode passer.
-//     if (req.url === "/registrer" && req.method === "POST") {
+    // Tjekker om både adressen og metode passer.
+    if (req.url === "/registrer" && req.method === "POST") {
 
-//         // Vores tomme tekststreng der samler vores sendte data
-//         let body = "";
+        // Vores tomme tekststreng der samler vores sendte data
+        let body = "";
 
-//         // Samler voers data hver gang det ankommer fra browseren.
-//         req.on("data", function (chunk) {
-//             body += chunk;
-//         });
+        // Samler voers data hver gang det ankommer fra browseren.
+        req.on("data", function (chunk) {
+            body += chunk;
+        });
 
-//         // Når al data er modtaget, kører denne funktion
-//         req.on("end", function () {
-//             try {
-//                 const data = JSON.parse(body); // Laver teksten om til et objekt 
-//                 const brugernavn = String(data.brugernavn || "").trim(); // Og værdien hentes ud
+        // Når al data er modtaget, kører denne funktion
+        req.on("end", function () {
+            try {
+                const data = JSON.parse(body); // Laver teksten om til et objekt 
+                const brugernavn = String(data.brugernavn || "").trim(); // Og værdien hentes ud
 
-//                 if (brugernavn.length < 2 || brugernavn.length > 30) {
-//                     res.writeHead(400, { "Content-Type": "application/json" });
-//                     res.end(JSON.stringify({ besked: "Navnet skal være mellem 2 og 30 tegn." }));
-//                     return;
-//                 }
-
-
-//                 // Læser eksisterende brugere, eller starter med en tom liste.
-//                 let brugere = [];
-//                 if (fs.existsSync("brugere.json")) {
-//                     brugere = JSON.parse(fs.readFileSync("brugere.json", "utf8"))
-//                 }
-
-//                 // Tjekker om navnet allerede er taget
-//                 const findes = brugere.some(function (bruger) {
-//                     return bruger.brugernavn.toLowerCase() === brugernavn.toLowerCase();
-//                 });
-
-//                 if (findes) {
-//                     res.writeHead(409, { "Content-Type": "application/json" });
-//                     res.end(JSON.stringify({ besked: "Brugernavnet er allerede taget." }));
-//                     return;
-//                 }
-
-//                 brugere.push({ brugernavn: brugernavn, oprettet: new Date().toISOString(), tema: "light" });
-//                 fs.writeFileSync("brugere.json", JSON.stringify(brugere, null, 2));
-
-//                 console.log("Ny bruger registreret:", brugernavn);
-
-//                 res.writeHead(201, { "Content-Type": "application/json" });
-//                 res.end(JSON.stringify({ besked: "Du er registreret som " + brugernavn + "!" }));
+                if (brugernavn.length < 2 || brugernavn.length > 30) {
+                    res.writeHead(400, { "Content-Type": "application/json" });
+                    res.end(JSON.stringify({ besked: "Navnet skal være mellem 2 og 30 tegn." }));
+                    return;
+                }
 
 
-//             } catch (error) {
-//                 console.error("Fejl ved registrering", error);
-//                 res.writeHead(400, { "Content-Type": "application/json" });
-//                 res.end(JSON.stringify({ besked: "Ugyldig forspørgsel" }));
-//             };
-//         });
+                // Læser eksisterende brugere, eller starter med en tom liste.
+                let brugere = [];
+                if (fs.existsSync("brugere.json")) {
+                    brugere = JSON.parse(fs.readFileSync("brugere.json", "utf8"))
+                }
 
-//         return;
-//     } 
+                // Tjekker om navnet allerede er taget
+                const findes = brugere.some(function (bruger) {
+                    return bruger.brugernavn.toLowerCase() === brugernavn.toLowerCase();
+                });
 
+                if (findes) {
+                    res.writeHead(409, { "Content-Type": "application/json" });
+                    res.end(JSON.stringify({ besked: "Brugernavnet er allerede taget." }));
+                    return;
+                }
 
-//  // Hent HTML - 
-//     if (req.url === "/") {
+                brugere.push({ brugernavn: brugernavn, oprettet: new Date().toISOString(), tema: "light" });
+                fs.writeFileSync("brugere.json", JSON.stringify(brugere, null, 2));
 
-//         fs.readFile("index.html", function (error, data) {
+                console.log("Ny bruger registreret:", brugernavn);
 
-//             if (error) {
-//                 res.writeHead(404);
-//                 res.end("Filen blev ikke fundet.");
-//                 return;
-//             }
-
-//             res.writeHead(200, { "Content-Type": "text/html" });
-//             res.end(data);
-
-//         });
-//     }
-
-//     //Ændret fra: else if (req.url === "/script.js") { til
-//  else if (["/script.js", "/sti.js", "/classes.js", "/test.js"].includes(req.url)) {
+                res.writeHead(201, { "Content-Type": "application/json" });
+                res.end(JSON.stringify({ besked: "Du er registreret som " + brugernavn + "!" }));
 
 
-//         fs.readFile("." + req.url, function (error, data) {
+            } catch (error) {
+                console.error("Fejl ved registrering", error);
+                res.writeHead(400, { "Content-Type": "application/json" });
+                res.end(JSON.stringify({ besked: "Ugyldig forspørgsel" }));
+            };
+        });
 
-//             if (error) {
-//                 res.writeHead(404);
-//                 res.end("Filen blev ikke fundet.");
-//                 return;
-//             }
+        return;
+    } 
 
-//             res.writeHead(200, { "Content-Type": "text/javascript" });
-//             res.end(data);
+    // LOG IND
+    // Tjekker om brugeren findes i brugere.json
+    if (req.url === "/login" && req.method === "POST") {
 
-//         });
-//     }
+        let body = ""
 
-//     // Hent CSS
-//     else if (req.url === "/style.css") {
+        req.on("data", function (chunk) {
+        body += chunk;
+    });
 
-//         fs.readFile("style.css", function (error, data) {
+    req.on("end", function () {
+        try {
+            const data = JSON.parse(body);
+            const brugernavn = String(data.brugernavn || "").trim();
 
-//             if (error) {
-//                 res.writeHead(404);
-//                 res.end("Filen blev ikke fundet.");
-//                 return;
-//             }
+            // Rettede fejl:
+            let brugere = [];
+            if (fs.existsSync("brugere.json")) {
+                brugere = JSON.parse(fs.readFileSync("brugere.json", "utf-8"));
+            }
+         
+            const bruger = brugere.find(function (b) {
+                return b.brugernavn.toLowerCase() === brugernavn.toLowerCase();
+            });
 
-//             res.writeHead(200, { "Content-Type": "text/css" });
-//             res.end(data);
+            if (!bruger) {
+                res.writeHead(404, { "Content-Type": "application/json"});
+                res.end(JSON.stringify({ besked: "Brugeren findes ikke. Registrer dig først."}))
+                return;
+            }
 
-//         });
-//     }
+            console.log("Bruger logget ind som:", bruger.brugernavn);
 
-//      // Hent billeder fra images-mappen
-//     else if (req.url.startsWith("/images/")) {
+            res.writeHead(200, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({ besked: "Velkommen tilbage!", brugernavn: bruger.brugernavn}));
+
+        } catch (error) {
+            console.error("Fejl ved login", error);
+            res.writeHead(400, {"Content-Type": "application/json"});
+            res.end(JSON.stringify({ besked: "Ugyldig forespørgsel"}));
+        }
+    });
+
+    return;
+}
+
+ // Hent HTML - 
+    if (req.url === "/") {
+
+        fs.readFile("index.html", function (error, data) {
+
+            if (error) {
+                res.writeHead(404);
+                res.end("Filen blev ikke fundet.");
+                return;
+            }
+
+            res.writeHead(200, { "Content-Type": "text/html" });
+            res.end(data);
+
+        });
+    }
+
+    //Ændret fra: else if (req.url === "/script.js") { til
+else if (["/script.js", "/sti.js", "/classes.js", "/test.js", "/sideBar.js", "/farm.js"].includes(req.url)) {
+
+        fs.readFile("." + req.url, function (error, data) {
+
+            if (error) {
+                res.writeHead(404);
+                res.end("Filen blev ikke fundet.");
+                return;
+            }
+
+            res.writeHead(200, { "Content-Type": "text/javascript" });
+            res.end(data);
+
+        });
+    }
+
+    // Hent CSS
+    else if (req.url === "/style.css") {
+
+        fs.readFile("style.css", function (error, data) {
+
+            if (error) {
+                res.writeHead(404);
+                res.end("Filen blev ikke fundet.");
+                return;
+            }
+
+            res.writeHead(200, { "Content-Type": "text/css" });
+            res.end(data);
+
+        });
+    }
+
+     // Hent billeder fra images-mappen
+    else if (req.url.startsWith("/images/")) {
  
-//         fs.readFile("." + req.url, function (error, data) {
+        fs.readFile("." + req.url, function (error, data) {
  
-//             if (error) {
-//                 res.writeHead(404);
-//                 res.end("Filen blev ikke fundet.");
-//                 return;
-//             }
+            if (error) {
+                res.writeHead(404);
+                res.end("Filen blev ikke fundet.");
+                return;
+            }
  
-//             res.writeHead(200, { "Content-Type": "image/png" });
-//             res.end(data);
+            res.writeHead(200, { "Content-Type": "image/png" });
+            res.end(data);
  
-//         });
-//     }
+        });
+    }
 
-//     else {
-//         res.writeHead(404);
-//         res.end("Siden blev ikke fundet.")
-//     }
-// });
-// // Start serveren
-// server.listen(3000, function () {
-//     console.log("Serveren kører på http://localhost:3000");
-// });
+    else {
+        res.writeHead(404);
+        res.end("Siden blev ikke fundet.")
+    }
+});
+// Start serveren
+server.listen(3000, function () {
+    console.log("Serveren kører på http://localhost:3000");
+});
