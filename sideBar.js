@@ -1,6 +1,7 @@
-//sidebar.js står for at tegne sidebaren og vise en liste over stalde samt- farmens nøgletal. sidebaren gemmer ikke nogen data, den viser kun hvad der er i farmen. Den kaldes fra main.js
+//sidebar.js står for at tegne sidebaren og vise en liste over stalde samt- farmens nøgletal. 
+//Sidebaren gemmer ikke noget data. Den viser kun hvad der er i farmen. Sidebaren kaldes i main.js
 
-//tegner sidebaren med stalde og farmens nøgletal. vedKlik er main.js' funktion som kaldes ved klik på en stald i sidebaren.
+//funktion som tegner sidebaren med stalde og farmens nøgletal. vedKlik er main.js' funktion som kaldes ved klik på en stald i sidebaren.
 export function visSidebar(tilstand, aktivStald, vedKlik) {
     visStalde(tilstand.stalde, aktivStald, vedKlik);
     visTotal(tilstand.total);
@@ -21,7 +22,7 @@ function visStalde(stalde, aktivStald, vedKlik) {
         staldLink.href = "#"
         staldLink.className = "stald"
 
-        //markere den valgte stald visuelt (aktiv) og for skærmlæseren (aria-current)
+        //tjekker om staldens navn er den aktive stald, og tilføjer aria-current og active class hvis det er tilfældet.
         if(stald.navn === aktivStald){
             staldLink.setAttribute("aria-current", "true");
             staldLink.classList.add("active");

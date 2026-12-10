@@ -24,6 +24,35 @@
     </div>
   </dialog>
 
+  <!-- Tilføj so Modal start -->
+  <dialog id = "tilgang-modal">
+    <form id = "tilgang-form">
+      <h2>tilføj ny so</h2>
+
+      <label> Øremærke (id)
+          <input name = "soID" type="number" min="1" required>
+      </label>
+      <label> Alder (måneder)
+          <input name="alder" type="date" required>
+      </label>
+      <label> Stald 
+          <select name = "stald" required></select>
+      </label>
+      <label> sti 
+          <select name = "sti" required></select>
+      </label>
+
+      <p id="tilgang-fejl" role="alert"></p>
+
+      <div class="modal-knapper">
+        <button type="submit" class="btn btn--primary">tilføj so</button>
+        <button type="button" class="btn btn--annuller" data-handling="luk">Annuller</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Tilføj so Modal end -->
+
   <div class="layout">
 
     <!-- Navigationen (sidebaren) start -->
@@ -55,7 +84,7 @@
           <h1 id = "stald-title"></h1>
           <p id="stald-undertitel"></p>
         </div>
-        <button class="btn btn--primary">+ Tilføj so</button>
+        <button class="btn btn--primary" id="tilføj-so-knap">+ Tilføj so</button>
       </header>
 
       <div class="status-bar" role="status">
@@ -70,7 +99,7 @@
   </div>
 
   <script src="script.js"></script>
-  <script type="module" src="main.js"></script>
+  <script type="module" src="main2.js"></script>
 
   <!-- <script type="module" src="test.js"></script> -->
 </body>

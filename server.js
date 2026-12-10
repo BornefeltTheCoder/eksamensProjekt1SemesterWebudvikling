@@ -187,7 +187,7 @@ if (req.method === "DELETE" && req.url.startsWith("/soer/")) {
     }
 
     //Ændret fra: else if (req.url === "/script.js") { til
-else if (["/script.js", "/sti.js", "/classes.js", "/test.js", "/sideBar.js", "/farm.js", "/main.js"].includes(req.url)) {
+else if (["/script.js", "/sti.js", "/classes.js", "/test.js", "/sideBar.js", "/farm.js", "/main.js", "/tilgangModal.js"].includes(req.url)) {
 
         fs.readFile("." + req.url, function (error, data) {
 
