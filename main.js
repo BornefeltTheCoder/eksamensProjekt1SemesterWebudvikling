@@ -3,7 +3,7 @@
 
 import { farm } from "./farm.js";
 import { visSidebar } from "./sideBar.js";
-import { visStald, aktiverFlytKnapper } from "./sti.js";
+import { visStald, aktiverFlytKnapper, aktiverAfgangKnapper } from "./sti.js";
 
 // Den aktive stald er den, som brugeren har valgt i sidebaren. Vi starter med den første stald i stald arrayet.
 let aktivStald = farm.stalde[0].navn; 
@@ -22,5 +22,29 @@ function vælgStald(staldNavn) {
     opdaterUI();
 }
 
+//----------------------------------//
+// KODE SOM SKAL TILFØJES
+async function registrerAfgang(soId) {
+    try {
+        const svar = await fetch("/soer/" + soId, {method: "DELETE"})
+        const data = await svar.json();
+    
+
+    if (!svar.ok) {
+        console.log(data.besked);
+        return;
+    }
+
+    farm.afgang(soId)
+    console.log(data.besked)
+    opdaterUI();
+} catch (error) {
+    console.error("Kunne ikke kontakte serveren", error)
+}
+}
+//----------------------------------//
+
 aktiverFlytKnapper(document.querySelector("#sti-container"));
+// KODE SOM SKAL TILFØJES
+aktiverAfgangKnapper(document.querySelector("#sti-container"), registrerAfgang)
 opdaterUI();

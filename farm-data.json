@@ -22,18 +22,6 @@
     }
   ],
   "soer": [
-        {
-      "id": 1013,
-      "alder": "2024-11-03",
-      "stald": "gyltestald",
-      "sti": 3
-    },
-    {
-      "id": 1014,
-      "alder": "2024-12-19",
-      "stald": "gyltestald",
-      "sti": 3
-    },
     {
       "id": 1015,
       "alder": "2025-01-08",

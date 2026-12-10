@@ -131,6 +131,44 @@ const server = http.createServer(async function (req, res) {
     return;
 }
 
+if (req.method === "DELETE" && req.url.startsWith("/soer/")) {
+    const soId = Number(req.url.split("/")[2]);
+
+    if(!Number.isInteger(soId)) {
+        res.writeHead(400, {"Content-Type": "application/json"});
+        res.end(JSON.stringify({besked: "Ugyldigt id"}));
+        return;
+    }
+
+    try {
+        const data = JSON.parse(fs.readFileSync("farm-data.json", "utf8"));
+
+        const index = data.soer.findIndex(function (so) {
+            return so.id === soId;
+        });
+        
+        if (index === -1) {
+            res.writeHead(404, {"Content-Type": "application/json"});
+            res.end(JSON.stringify({besked: "So " + soId + " findes ikke"}));
+            return;
+        }
+        data.soer.splice(index, 1);
+        fs.writeFileSync("farm-data.json", JSON.stringify(data, null, 2));
+
+        console.log("So afgået:", soId);
+
+        res.writeHead(200, {"Content-Type": "application/json"});
+        res.end(JSON.stringify({besked: "So " + soId + " er afgået"}))
+        
+    } catch (error) {
+        console.error("Fejl ved afgang", error);
+        res.writeHead(500, {"Content-Type": "application/json"});
+        res.end(JSON.stringify({besked: "Serverfejl"}));
+    } 
+    return;
+}
+
+
  // Hent HTML - 
     if (req.url === "/") {
 

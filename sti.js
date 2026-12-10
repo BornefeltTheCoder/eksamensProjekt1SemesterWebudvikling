@@ -55,9 +55,9 @@ function flytPanel(so) {
   </div>
 
   <div class="sti-felter">
-    <button type="button" class="sti-knap sti-knap-bekræft"
+    <button type="button" class="btn btn--primary"
       data-handling="bekræft" data-so-id="${so.id}">Flyt so</button>
-         <button type="button" class="sti-knap"
+         <button type="button" btn btn--anuller"
       data-handling="annuller">Annuller</button>
   </div>
   </div>
@@ -82,11 +82,11 @@ export function soRække(so) {
   return `
   <li class="sti-so">
   <span class ="sti-so-navn"><strong>So ${so.id}</strong> ${so.navn ?? ""}</span>
-  <button type = "button" class="sti-knap sti-knap-flyt"
+  <button type = "button" class="btn btn--flyt"
           data-handling="flyt" data-so-id="${so.id}" aria-expanded="false"
           aria-label="Flyt so ${so.id}"> ⇄ Flyt</button>
 
-  <button type = "button" class="sti-knap sti-knap-afgang"
+  <button type = "button" class="btn btn--afgang"
         data-handling="afgang" data-so-id="${so.id}"
         aria-label="Afgang for so ${so.id}">Afgang</button>
 
@@ -177,14 +177,38 @@ export function visStald(tilstand, staldNavn) {
   document.querySelector("#sti-container").innerHTML = stald.stier.map(sti => stiKort(stald.navn, sti)).join("");
 }
 
-// Åbner og lukker boksen når man klikker på flyt
+//----------------------------------//
+// KODE SOM SKAL TILFØJES
 export function aktiverFlytKnapper(container) {
-  container.addEventListener("click", (event) => {
-    const knap = event.target.closest('[data-handling="flyt"]')
+  container.addEventListener("click", (e) => {
+    const knap = e.target.closest('[data-handling="flyt"], [data-handling="annuller"]')
     if (!knap) return;
 
-    const panel = knap.closest(".sti-so").querySelector(".sti-panel");
-    panel.hidden = !panel.hidden;
-    knap.setAttribute("aria-expanded", String(!panel.hidden));
+    const række = knap.closest(".sti-so");
+    const panel = række.querySelector(".sti-panel");
+    const flytKnap = række.querySelector('[data-handling="flyt"]');
+
+    if (knap.dataset.handling === "flyt") {
+      panel.hidden = !panel.hidden;
+    } else {
+      panel.hidden = true;
+      flytKnap.focus();
+    }
+
+    flytKnap.setAttribute("aria-expanded", String(!panel.hidden));
+});
+}
+//----------------------------------//
+
+//----------------------------------//
+// KODE SOM SKAL TILFØJES
+export function aktiverAfgangKnapper(container, vedAfgang) {
+  container.addEventListener("click", (e) => {
+    const knap = e.target.closest('[data-handling="afgang"]')
+    if (!knap) return;
+
+    const soId = Number(knap.dataset.soId)
+    vedAfgang(soId)
   })
 }
+//----------------------------------//
