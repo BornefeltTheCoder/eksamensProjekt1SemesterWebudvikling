@@ -18,171 +18,189 @@
     {
       "navn": "farestald",
       "antalStier": 6,
-      "stiKapacitet": 1
+      "stiKapacitet": 4
     }
   ],
   "soer": [
-    {
-      "id": 1001,
-      "alder": 12,
-      "stald": "gyltestald",
-      "sti": 1
-    },
-    {
-      "id": 1002,
-      "alder": 12,
-      "stald": "gyltestald",
-      "sti": 1
-    },
-    {
-      "id": 1003,
-      "alder": 12,
-      "stald": "gyltestald",
-      "sti": 2
-    },
-    {
-      "id": 1004,
-      "alder": 12,
-      "stald": "gyltestald",
-      "sti": 2
-    },
-    {
-      "id": 1005,
-      "alder": 12,
-      "stald": "gyltestald",
-      "sti": 2
-    },
-    {
-      "id": 1006,
-      "alder": 12,
-      "stald": "gyltestald",
-      "sti": 2
-    },
-    {
-      "id": 1007,
-      "alder": 12,
-      "stald": "gyltestald",
-      "sti": 3
-    },
-    {
-      "id": 1008,
-      "alder": 12,
-      "stald": "gyltestald",
-      "sti": 5
-    },
-    {
-      "id": 1009,
-      "alder": 24,
-      "stald": "løbestald",
-      "sti": 1
-    },
-    {
-      "id": 1010,
-      "alder": 36,
-      "stald": "løbestald",
-      "sti": 1
-    },
-    {
-      "id": 1011,
-      "alder": 24,
-      "stald": "løbestald",
-      "sti": 1
-    },
-    {
-      "id": 1012,
-      "alder": 24,
-      "stald": "løbestald",
-      "sti": 3
-    },
-    {
+        {
       "id": 1013,
-      "alder": 48,
-      "stald": "løbestald",
+      "alder": "2024-11-03",
+      "stald": "gyltestald",
       "sti": 3
     },
     {
       "id": 1014,
-      "alder": 36,
-      "stald": "løbestald",
+      "alder": "2024-12-19",
+      "stald": "gyltestald",
       "sti": 3
     },
     {
       "id": 1015,
-      "alder": 24,
-      "stald": "løbestald",
-      "sti": 3
+      "alder": "2025-01-08",
+      "stald": "gyltestald",
+      "sti": 4
     },
     {
       "id": 1016,
-      "alder": 36,
-      "stald": "løbestald",
+      "alder": "2025-02-14",
+      "stald": "gyltestald",
       "sti": 4
     },
     {
       "id": 1017,
-      "alder": 24,
-      "stald": "drægtighedsstald",
-      "sti": 1
+      "alder": "2025-03-22",
+      "stald": "gyltestald",
+      "sti": 4
     },
     {
       "id": 1018,
-      "alder": 36,
-      "stald": "drægtighedsstald",
-      "sti": 1
+      "alder": "2025-04-05",
+      "stald": "gyltestald",
+      "sti": 5
     },
     {
       "id": 1019,
-      "alder": 24,
-      "stald": "drægtighedsstald",
-      "sti": 1
+      "alder": "2025-05-17",
+      "stald": "gyltestald",
+      "sti": 6
     },
     {
       "id": 1020,
-      "alder": 48,
-      "stald": "drægtighedsstald",
-      "sti": 1
+      "alder": "2025-05-30",
+      "stald": "gyltestald",
+      "sti": 6
     },
     {
       "id": 1021,
-      "alder": 36,
-      "stald": "drægtighedsstald",
-      "sti": 1
+      "alder": "2024-03-12",
+      "stald": "løbestald",
+      "sti": 2
     },
     {
       "id": 1022,
-      "alder": 24,
-      "stald": "drægtighedsstald",
-      "sti": 1
+      "alder": "2024-04-25",
+      "stald": "løbestald",
+      "sti": 2
     },
     {
       "id": 1023,
-      "alder": 36,
-      "stald": "drægtighedsstald",
+      "alder": "2024-05-09",
+      "stald": "løbestald",
       "sti": 2
     },
     {
       "id": 1024,
-      "alder": 24,
+      "alder": "2024-06-21",
+      "stald": "løbestald",
+      "sti": 3
+    },
+    {
+      "id": 1025,
+      "alder": "2024-07-14",
+      "stald": "løbestald",
+      "sti": 4
+    },
+    {
+      "id": 1026,
+      "alder": "2024-08-02",
+      "stald": "løbestald",
+      "sti": 4
+    },
+    {
+      "id": 1027,
+      "alder": "2024-09-18",
+      "stald": "løbestald",
+      "sti": 5
+    },
+    {
+      "id": 1028,
+      "alder": "2024-10-27",
+      "stald": "løbestald",
+      "sti": 6
+    },
+    {
+      "id": 1029,
+      "alder": "2023-11-05",
+      "stald": "drægtighedsstald",
+      "sti": 1
+    },
+    {
+      "id": 1030,
+      "alder": "2023-12-16",
+      "stald": "drægtighedsstald",
+      "sti": 1
+    },
+    {
+      "id": 1031,
+      "alder": "2024-01-23",
       "stald": "drægtighedsstald",
       "sti": 2
     },
     {
-      "id": 1025,
-      "alder": 36,
+      "id": 1032,
+      "alder": "2024-02-08",
+      "stald": "drægtighedsstald",
+      "sti": 2
+    },
+    {
+      "id": 1033,
+      "alder": "2024-03-30",
+      "stald": "drægtighedsstald",
+      "sti": 3
+    },
+    {
+      "id": 1034,
+      "alder": "2024-04-11",
+      "stald": "drægtighedsstald",
+      "sti": 3
+    },
+    {
+      "id": 1035,
+      "alder": "2024-05-26",
+      "stald": "drægtighedsstald",
+      "sti": 4
+    },
+    {
+      "id": 1036,
+      "alder": "2024-06-13",
+      "stald": "drægtighedsstald",
+      "sti": 5
+    },
+    {
+      "id": 1037,
+      "alder": "2023-09-07",
       "stald": "farestald",
       "sti": 1
     },
     {
-      "id": 1026,
-      "alder": 48,
+      "id": 1038,
+      "alder": "2023-10-19",
       "stald": "farestald",
       "sti": 2
     },
     {
-      "id": 1027,
-      "alder": 24,
+      "id": 1039,
+      "alder": "2023-08-24",
+      "stald": "farestald",
+      "sti": 3
+    },
+    {
+      "id": 1040,
+      "alder": "2023-07-31",
       "stald": "farestald",
       "sti": 4
+    },
+    {
+      "id": 1041,
+      "alder": "2023-06-15",
+      "stald": "farestald",
+      "sti": 5
+    },
+    {
+      "id": 1042,
+      "alder": "2023-05-02",
+      "stald": "farestald",
+      "sti": 6
     }
   ]
 }

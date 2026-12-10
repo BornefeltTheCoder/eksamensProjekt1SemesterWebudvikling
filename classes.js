@@ -2,9 +2,21 @@
 export class So {
   constructor(id, alder, stald, sti) {
     this.id = id;       // øremærke, unikt
-    this.alder = alder; // i måneder
+    this.alder = alder; // fødselsdato i tekst: "ÅÅÅÅ-MM-DD"
     this.stald = stald; // staldens navn, fx "løbestald"
     this.sti = sti;     // stiens nummer, startende fra 1
+  }
+
+   // Alder i hele måneder, regnet ud fra fødselsdatoen
+  alderIMaaneder() {
+    const fodt = new Date(this.alder);
+    const nu = new Date();
+    let maaneder = (nu.getFullYear() - fodt.getFullYear()) * 12;
+    maaneder += nu.getMonth() - fodt.getMonth();
+    if (nu.getDate() < fodt.getDate()) {
+      maaneder -= 1;   // måneden er ikke fuldt gået endnu
+    }
+    return maaneder;
   }
 }
 
@@ -115,16 +127,26 @@ export class Farm {
 
   // Registrer en ny so udefra.
   tilgang(id, alder, tilStaldNavn, tilSti) {
-    // Tjek selve inputtet. 
+    // Tjek selve inputtet:
+    //Tjekker id: 
     if (!Number.isInteger(id) || id < 1) {
       return { ok: false, grund: "Id skal være et positivt heltal" };
-    }
-    if (!Number.isFinite(alder) || alder < 0) {
-      return { ok: false, grund: "Alder skal være et tal på 0 eller mere" };
     }
     if (this.soer.some(s => s.id === id)) {
       return { ok: false, grund: `So ${id} findes allerede` };
     }
+    //Tjekker alder
+    if (typeof alder !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(alder)) {
+    return { ok: false, grund: "Fødselsdatoen skal skrives som ÅÅÅÅ-MM-DD" };
+    }
+    const dato = new Date(alder);
+    if (isNaN(dato.getTime())) {
+      return { ok: false, grund: "Fødselsdatoen er ikke en gyldig dato" };
+    }
+    if (dato > new Date()) {
+      return { ok: false, grund: "Fødselsdatoen kan ikke være i fremtiden" };
+    }
+    //Tjekker om tilStalden er gyldig
     if (!Regler.tilladteTilgange.includes(tilStaldNavn)) {
       return { ok: false, grund: `Nye søer må ikke komme ind i ${tilStaldNavn}` };
     }
@@ -186,7 +208,7 @@ export class Farm {
         // Send kun de oplysninger, klienten skal bruge, ikke selve So-objekterne
         const soerListe = [];
         for (const so of soerISti) {
-          soerListe.push({ id: so.id, alder: so.alder });
+          soerListe.push({ id: so.id, alder: so.alderIMaaneder() });
         }
 
         stier.push({
@@ -229,7 +251,6 @@ export class Farm {
     if (!so) {
       return { ok: false, grund: `So ${soId} findes ikke` };
     }
-    return { ok: true, so: { id: so.id, alder: so.alder, stald: so.stald, sti: so.sti } };
-  }
-  
+    return { ok: true, so: { id: so.id, alder: so.alderIMaaneder(), stald: so.stald, sti: so.sti } };
+  } 
 }
