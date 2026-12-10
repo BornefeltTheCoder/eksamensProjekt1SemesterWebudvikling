@@ -2,10 +2,23 @@
 import http from "http";
 // fs giver os mulighed for at læse filer som vores javascript, html og css
 import fs from "fs";
-// Henter funktionerne til at læse og gemme farmen i farm-data.json
-import * as database from "./database.js";
 // Henter Farm-klassen med reglerne for flytning, tilgang og afgang
 import { Farm } from "./classes.js";
+
+// Filen, hvor farmen gemmes
+const filnavn = "farm-data.json";
+
+// Læser farmen fra JSON-filen og returnerer den som et objekt
+function hentFarm() {
+    const tekst = fs.readFileSync(filnavn, "utf8");
+    return JSON.parse(tekst);
+}
+
+// Gemmer farmen i JSON-filen
+function gemFarm(farm) {
+    const tekst = JSON.stringify(farm, null, 2);
+    fs.writeFileSync(filnavn, tekst);
+}
 
 //opretter en server, som kan håndtere requests req = forespørgsler fra klienten, res = svar tilbage til klienten
 const server = http.createServer(async function (req, res) {
@@ -196,13 +209,6 @@ else if (["/script.js", "/sti.js", "/classes.js", "/test.js", "/sideBar.js", "/f
             res.end(data);
  
         });
-    }
-
-    // Send hele farmen til klienten
-    else if (req.url === "/farm" && req.method === "GET") {
-        const farm = database.hentFarm();
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(JSON.stringify(farm));
     }
 
     else {
