@@ -136,7 +136,7 @@ const server = http.createServer(async function (req, res) {
     }
 
     //Ændret fra: else if (req.url === "/script.js") { til
-else if (["/script.js", "/sti.js", "/classes.js", "/test.js", "/sideBar.js", "/farm.js"].includes(req.url)) {
+else if (["/script.js", "/sti.js", "/classes.js", "/test.js", "/sideBar.js", "/farm.js", "/main.js"].includes(req.url)) {
 
         fs.readFile("." + req.url, function (error, data) {
 
@@ -151,6 +151,18 @@ else if (["/script.js", "/sti.js", "/classes.js", "/test.js", "/sideBar.js", "/f
 
         });
     }
+
+    else if (req.url === "/farm-data.json") {
+    fs.readFile("farm-data.json", function (error, data) {
+        if (error) {
+            res.writeHead(404);
+            res.end("Filen blev ikke fundet.");
+            return;
+        }
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(data);
+    });
+}
 
     // Hent CSS
     else if (req.url === "/style.css") {
