@@ -1,7 +1,11 @@
 // http giver os mulighed for at lave en server
-const http = require("http");
-//fs giver os mulighed for at læse filer som vores javascript, html og css
-const fs = require("fs");
+import http from "http";
+// fs giver os mulighed for at læse filer som vores javascript, html og css
+import fs from "fs";
+// Henter funktionerne til at læse og gemme farmen i farm-data.json
+import * as database from "./database.js";
+// Henter Farm-klassen med reglerne for flytning, tilgang og afgang
+import { Farm } from "./classes.js";
 
 //opretter en server, som kan håndtere requests req = forespørgsler fra klienten, res = svar tilbage til klienten
 const server = http.createServer(async function (req, res) {
@@ -180,6 +184,13 @@ else if (["/script.js", "/sti.js", "/classes.js", "/test.js", "/sideBar.js", "/f
             res.end(data);
  
         });
+    }
+
+    // Send hele farmen til klienten
+    else if (req.url === "/farm" && req.method === "GET") {
+        const farm = database.hentFarm();
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(farm));
     }
 
     else {
