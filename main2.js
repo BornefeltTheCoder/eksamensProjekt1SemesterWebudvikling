@@ -10,6 +10,7 @@ import { farm } from "./farm.js";
 import { visSidebar } from "./sideBar.js";
 import { visStald, aktiverFlytKnapper, aktiverAfgangKnapper} from "./sti.js";
 import { aktiverTilgangModal } from "./tilgangModal.js";
+import "./soInfoModal.js";
 
 // Den aktive stald som brugeren har valgt i sidebaren. Vi starter med den første stald i stald arrayet.
 //ændres af vælgStald og tilføjSo
