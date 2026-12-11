@@ -41,6 +41,7 @@ function flytPanel(so, staldNavn) {
 
   const staldValg = tilladte.map(navn => `<option value="${navn}">${navn}</option>`).join("")
   + `<option value="${staldNavn}">${staldNavn} (skift sti) </option>`
+function flytPanel(so) {
   return `
   
 
@@ -84,6 +85,7 @@ function flytPanel(so, staldNavn) {
 // når man klikker på en Flyt-knap.
 // ---------------------------------------------------------------------
 export function soRække(so, staldNavn, stiNr) {
+export function soRække(so) {
   return `
   <li class="sti-so" data-stald="${staldNavn}" data-sti="${stiNr}">
   <span class ="sti-so-navn"><strong>So ${so.id}</strong> ${so.navn ?? ""}</span>
@@ -117,6 +119,18 @@ export function soRække(so, staldNavn, stiNr) {
 // 1) Find søerne i netop denne sti.
 //    En so tæller med, hvis den er aktiv OG står i denne stald OG i dette sti-nummer.
 //    (Her sammenlignes der på stald og sti, ikke på id.)
+export function stiKort(stald, stiNr, soer) {
+  const soerISti = soer.filter(so =>
+    so.status === "aktiv" && so.stald === stald.navn && so.sti === stiNr
+  );
+
+  // Regn tal ud til overskriften.
+  const antal = soerISti.length;
+  const fuld = antal >= stald.stiKapacitet;
+
+   // 3) Lav stiens navn: første bogstav i staldens navn + nummer.
+  //    "løbestald" + 4  ->  "L4"
+  const stiNavn = stald.navn[0].toUpperCase() + stiNr;
 
 //---------------NEW VERSION------------------
 
