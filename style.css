@@ -414,4 +414,45 @@ dialog::backdrop {
   justify-content: flex-end;
   gap: 8px;
   margin-top: 16px;
+}}
+
+/* ===== SO-INFO MODAL ===== */
+
+/* Rækker i stierne kan klikkes */
+.sti-so { cursor: pointer; }
+.sti-so:hover { background: rgb(181 222 204 / 25%); }
+
+/* Bygger på den eksisterende dialog-styling (baggrund, skygge, slør, runde hjørner).
+   Her overstyres kun det, der er særligt for denne modal. */
+#so-info-modal {
+  position: relative;        /* så krydset kan sidde i dialogens hjørne */
+  max-width: 480px;
+  padding: 3rem 2.5rem;
 }
+
+.so-info-indhold { width: 100%; }
+
+/* Krydset i hjørnet */
+.so-info-luk {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Label til venstre, værdi til højre */
+.so-info-liste {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+  text-align: left;
+}
+.so-info-liste dt { font-weight: 600; }
+.so-info-liste dd { margin: 0; }
