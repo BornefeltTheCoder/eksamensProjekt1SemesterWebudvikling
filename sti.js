@@ -116,22 +116,7 @@ export function soRække(so, staldNavn, stiNr) {
 // Returnerer: HTML som tekst.
 // --------------------------------------------------------------------- 
 
-// 1) Find søerne i netop denne sti.
-//    En so tæller med, hvis den er aktiv OG står i denne stald OG i dette sti-nummer.
-//    (Her sammenlignes der på stald og sti, ikke på id.)
-export function stiKort(stald, stiNr, soer) {
-  const soerISti = soer.filter(so =>
-    so.status === "aktiv" && so.stald === stald.navn && so.sti === stiNr
-  );
 
-  // Regn tal ud til overskriften.
-  const antal = soerISti.length;
-  const fuld = antal >= stald.stiKapacitet;
-
-   // 3) Lav stiens navn: første bogstav i staldens navn + nummer.
-  //    "løbestald" + 4  ->  "L4"
-  const stiNavn = stald.navn[0].toUpperCase() + stiNr;
-}
 
 //---------------NEW VERSION------------------
 
