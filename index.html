@@ -19,27 +19,27 @@
       <p>Indtast venligst et brugernavn.</p>
       <input id="input-field" type="text">
       <p id="warning-text"></p>
-     <button id="unlock-btn" class="btn btn--primary">Bekræft</button>
+      <button id="unlock-btn" class="btn btn--primary">Bekræft</button>
       <button id="login-btn" class="btn btn--secondary">Log Ind</button>
     </div>
   </dialog>
 
   <!-- Tilføj so Modal start -->
-  <dialog id = "tilgang-modal">
-    <form id = "tilgang-form">
+  <dialog id="tilgang-modal">
+    <form id="tilgang-form">
       <h2>tilføj ny so</h2>
 
       <label> Øremærke (id)
-          <input name = "soID" type="number" min="1" required>
+        <input name="soID" type="number" min="1" required>
       </label>
       <label> Alder (måneder)
-          <input name="alder" type="date" required>
+        <input name="alder" type="date" required>
       </label>
-      <label> Stald 
-          <select name = "stald" required></select>
+      <label> Stald
+        <select name="stald" required></select>
       </label>
-      <label> sti 
-          <select name = "sti" required></select>
+      <label> sti
+        <select name="sti" required></select>
       </label>
 
       <p id="tilgang-fejl" role="alert"></p>
@@ -81,15 +81,18 @@
     <main>
       <header class="site-header">
         <div class="header-text">
-          <h1 id = "stald-title"></h1>
+          <h1 id="stald-title"></h1>
           <p id="stald-undertitel"></p>
         </div>
         <button class="btn btn--primary" id="tilføj-so-knap">+ Tilføj so</button>
       </header>
 
       <div class="status-bar" role="status">
-        <p>✓ So 2011 er flyttet fra Gyltestald · G1 til Løbestald · L3</p>
+        <p id="status-tekst">Opdateringer på dine søer</p>
       </div>
+
+      <!-- 3 Ny linje -->
+      <!-- <p id="flyt-besked" class="flyt-besked" role="status"></p> -->
 
       <section class="stier" id="sti-container">
         <!-- stierne kommer her -->

@@ -8,8 +8,9 @@
 
 import { farm } from "./farm.js";
 import { visSidebar } from "./sideBar.js";
-import { visStald, aktiverFlytKnapper, aktiverAfgangKnapper} from "./sti.js";
+import { visStald, aktiverFlytKnapper, aktiverAfgangKnapper, aktiverBekræftKnapper } from "./sti.js";
 import { aktiverTilgangModal } from "./tilgangModal.js";
+import "./soInfoModal.js";
 
 // Den aktive stald som brugeren har valgt i sidebaren. Vi starter med den første stald i stald arrayet.
 //ændres af vælgStald og tilføjSo
@@ -51,7 +52,7 @@ async function tilføjSo(nySo) {
         //Serveren svare med JSON: { ok, besked } eller { ok, grund }
         const svarData = await svar.json();
         if(!svar.ok){
-            throw new error(svarData.grund ?? "ukendt fejl fra serveren");
+            throw new Error(svarData.grund ?? "ukendt fejl fra serveren");
         }
         visStatus(resultat);
 
@@ -97,7 +98,33 @@ async function registrerAfgang(soId) {
 }
 //----------------------------------//
 
-aktiverFlytKnapper(document.querySelector("#sti-container"));
+
+// FLYT: flytter soen på serveren, og kun hvis det lykkes, i browseren
+async function registrerFlyt(soId, stald, sti) {
+    try {
+        const svar = await fetch("/soer/" + soId, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ stald: stald, sti: sti })
+        });
+        const data = await svar.json();
+
+        if (!svar.ok) {
+            visStatus({ ok: false, grund: data.besked });
+            return;
+        }
+
+        const resultat = farm.flyt(soId, stald, sti);
+        visStatus(resultat);
+        opdaterUI();
+
+    } catch (error) {
+        visStatus({ ok: false, grund: "Kunne ikke kontakte serveren" });
+    }
+}
+
+aktiverFlytKnapper(document.querySelector("#sti-container"), () => farm.tilstand());
 aktiverTilgangModal(tilføjSo, () => farm.tilstand());
-aktiverAfgangKnapper(document.querySelector("#sti-container"), registrerAfgang)
+aktiverAfgangKnapper(document.querySelector("#sti-container"), registrerAfgang);
+aktiverBekræftKnapper(document.querySelector("#sti-container"), registrerFlyt);
 opdaterUI();

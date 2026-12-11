@@ -1,3 +1,4 @@
+import { Regler } from "./classes.js";
 // Denne fil laver HTML'en til stierne og søerne.
 // Den indeholder INGEN data selv. Den får data ind som parametre
 // (en stald, et sti-nummer og en liste af søer) og returnerer HTML
@@ -34,8 +35,14 @@
 // stalde, og hvor mange ledige pladser der er i hver sti.
 // ---------------------------------------------------------------------
 
-function flytPanel(so) {
+function flytPanel(so, staldNavn) {
+  // De  stalde soen må flytte til ifølge reglerne
+  const tilladte = Regler.tilladteFlytninger[staldNavn] ?? [];
+
+  const staldValg = tilladte.map(navn => `<option value="${navn}">${navn}</option>`).join("")
+  + `<option value="${staldNavn}">${staldNavn} (skift sti) </option>`
   return `
+  
 
   <div class="sti-panel" hidden>
   <h3> Flyt so ${so.id} til </h3>
@@ -43,26 +50,24 @@ function flytPanel(so) {
   <div class="sti-felter">
     <label>Stald
       <select data-felt="stald">
-        <option>Drægtighedsstald</option>
+        ${staldValg}
       </select>
     </label>
     <label>Sti
-    <select data-felt="sti">
-      <option>D5 - 3 ledige</option>
-      <option>D6 - 2 ledige</option>
-    </select>
+    <select data-felt="sti"></select>
     </label>
   </div>
+
 
   <div class="sti-felter">
     <button type="button" class="btn btn--primary"
       data-handling="bekræft" data-so-id="${so.id}">Flyt so</button>
-         <button type="button" btn btn--anuller"
+         <button type="button" class="btn btn--annuller"
       data-handling="annuller">Annuller</button>
   </div>
   </div>
   `
-}
+} // 
 
 // ---------------------------------------------------------------------
 // soRække(so)
@@ -74,13 +79,13 @@ function flytPanel(so) {
 //
 // Returnerer: HTML som tekst.
 //
-// Vigtigt: Knapperne OG panelet ligger inde i den SAMME <li class="sti-so">.
+// Vigtigt: Knapperne OG panelet ligger inde i den SAMME <li class="sti-so" data-stald="${staldNavn}" data-sti="${stiNr}">.
 // Det er det, aktiverFlytKnapper bruger til at finde det rigtige panel,
 // når man klikker på en Flyt-knap.
 // ---------------------------------------------------------------------
-export function soRække(so) {
+export function soRække(so, staldNavn, stiNr) {
   return `
-  <li class="sti-so">
+  <li class="sti-so" data-stald="${staldNavn}" data-sti="${stiNr}">
   <span class ="sti-so-navn"><strong>So ${so.id}</strong> ${so.navn ?? ""}</span>
   <button type = "button" class="btn btn--flyt"
           data-handling="flyt" data-so-id="${so.id}" aria-expanded="false"
@@ -90,7 +95,7 @@ export function soRække(so) {
         data-handling="afgang" data-so-id="${so.id}"
         aria-label="Afgang for so ${so.id}">Afgang</button>
 
-        ${flytPanel(so)}
+        ${flytPanel(so, staldNavn)}
   </li>
   `;
 }
@@ -130,7 +135,7 @@ export function stiKort(staldNavn, sti){
             ${fuld ? "Fuld · " : ""}${sti.antal}/${sti.kapacitet}${fuld ? "" : " søer"}
           </span>
       </header> 
-      ${sti.antal === 0 ? `<p>Ingen søer i stien</p>`: `<ul class="sti-liste">${sti.soer.map(soRække).join("")}</ul>`}
+      ${sti.antal === 0 ? `<p>Ingen søer i stien</p>`: `<ul class="sti-liste">${sti.soer.map(so => soRække(so, staldNavn, sti.nr)).join("")}</ul>`}
   </section>
   `;
 }
@@ -177,9 +182,41 @@ export function visStald(tilstand, staldNavn) {
   document.querySelector("#sti-container").innerHTML = stald.stier.map(sti => stiKort(stald.navn, sti)).join("");
 }
 
+
+// 3 ÆNDRING
+function udFyldStier(række, tilstand) {
+  //Hvor står soen nu?
+  const fraStald = række.dataset.stald;
+  const fraSti = Number(række.dataset.sti);
+
+  // Hvilken stald er valgt i dropdownen, og hvor skal stierne sættes ind?
+  const valgtStald = række.querySelector('[data-felt="stald"]').value;
+  const stiSelect = række.querySelector('[data-felt="sti"]');
+
+  // Find den valgte stald i tilstand - den har allerede stier med antal og kapacitet
+  const stald = tilstand.stalde.find(s => s.navn === valgtStald);
+
+  stiSelect.innerHTML = stald.stier
+  // Spring den sti over, som soen allerede står i
+  .filter(sti => !(valgtStald === fraStald && sti.nr === fraSti))
+  // Én <option> pr. sti, fx "F3 - 2 ledige"
+  .map(sti => {
+    const ledige = sti.kapacitet - sti.antal;
+    const stiNavn = valgtStald[0].toUpperCase() + sti.nr;
+    const fuld = ledige <=0;
+    return `<option value="${sti.nr}" ${fuld ? "disabled" : ""}>
+    ${stiNavn} - ${fuld ? "fuld" : ledige+ " ledige"}</option>`
+  })
+  .join("");
+
+  const harPlads = stiSelect.querySelector("option:not(:disabled)") !== null;
+  række.querySelector('[data-handling="bekræft"]').disabled = !harPlads;
+}
+
+
 //----------------------------------//
-// KODE SOM SKAL TILFØJES
-export function aktiverFlytKnapper(container) {
+// 3 KODE SOM SKAL TILFØJES
+export function aktiverFlytKnapper(container, hentTilstand) {
   container.addEventListener("click", (e) => {
     const knap = e.target.closest('[data-handling="flyt"], [data-handling="annuller"]')
     if (!knap) return;
@@ -190,6 +227,10 @@ export function aktiverFlytKnapper(container) {
 
     if (knap.dataset.handling === "flyt") {
       panel.hidden = !panel.hidden;
+
+      if (!panel.hidden) {
+        udFyldStier(række, hentTilstand());
+      }
     } else {
       panel.hidden = true;
       flytKnap.focus();
@@ -197,6 +238,14 @@ export function aktiverFlytKnapper(container) {
 
     flytKnap.setAttribute("aria-expanded", String(!panel.hidden));
 });
+
+container.addEventListener("change", (e) => {
+  if (!e.target.matches('[data-felt="stald"]')) return;
+
+  const række = e.target.closest(".sti-so");
+  udFyldStier(række, hentTilstand());
+})
+
 }
 //----------------------------------//
 
@@ -210,5 +259,18 @@ export function aktiverAfgangKnapper(container, vedAfgang) {
     const soId = Number(knap.dataset.soId)
     vedAfgang(soId)
   })
+}
+export function aktiverBekræftKnapper(container, vedFlyt) {
+  container.addEventListener("click", (e) => {
+    const knap = e.target.closest('[data-handling="bekræft"]');
+    if (!knap) return;
+
+    const række = knap.closest(".sti-so");
+    const soId = Number(knap.dataset.soId);
+    const stald = række.querySelector('[data-felt="stald"]').value;
+    const sti = Number(række.querySelector('[data-felt="sti"]').value)
+
+    vedFlyt(soId, stald, sti)
+  });
 }
 //----------------------------------//

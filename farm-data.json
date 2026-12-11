@@ -23,28 +23,16 @@
   ],
   "soer": [
     {
-      "id": 1015,
-      "alder": "2025-01-08",
-      "stald": "gyltestald",
-      "sti": 4
-    },
-    {
       "id": 1016,
       "alder": "2025-02-14",
-      "stald": "gyltestald",
-      "sti": 4
+      "stald": "løbestald",
+      "sti": 1
     },
     {
       "id": 1017,
       "alder": "2025-03-22",
-      "stald": "gyltestald",
-      "sti": 4
-    },
-    {
-      "id": 1018,
-      "alder": "2025-04-05",
-      "stald": "gyltestald",
-      "sti": 5
+      "stald": "løbestald",
+      "sti": 2
     },
     {
       "id": 1019,
