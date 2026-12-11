@@ -85,6 +85,10 @@ const server = http.createServer(async function (req, res) {
         return;
     } 
 
+<<<<<<< Updated upstream
+=======
+    
+>>>>>>> Stashed changes
     // LOG IND
     // Tjekker om brugeren findes i brugere.json
     if (req.url === "/login" && req.method === "POST") {
@@ -130,6 +134,7 @@ const server = http.createServer(async function (req, res) {
 
     return;
 }
+<<<<<<< Updated upstream
 
 if (req.method === "DELETE" && req.url.startsWith("/soer/")) {
     const soId = Number(req.url.split("/")[2]);
@@ -207,6 +212,8 @@ if (req.method === "PUT" && req.url.startsWith("/soer/")) {
 }
 
 
+=======
+>>>>>>> Stashed changes
 
  // Hent HTML - 
     if (req.url === "/") {
