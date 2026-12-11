@@ -1,7 +1,4 @@
-<<<<<<< Updated upstream
 import { Regler } from "./classes.js";
-=======
->>>>>>> Stashed changes
 // Denne fil laver HTML'en til stierne og søerne.
 // Den indeholder INGEN data selv. Den får data ind som parametre
 // (en stald, et sti-nummer og en liste af søer) og returnerer HTML
@@ -38,16 +35,13 @@ import { Regler } from "./classes.js";
 // stalde, og hvor mange ledige pladser der er i hver sti.
 // ---------------------------------------------------------------------
 
-<<<<<<< Updated upstream
 function flytPanel(so, staldNavn) {
   // De  stalde soen må flytte til ifølge reglerne
   const tilladte = Regler.tilladteFlytninger[staldNavn] ?? [];
 
   const staldValg = tilladte.map(navn => `<option value="${navn}">${navn}</option>`).join("")
   + `<option value="${staldNavn}">${staldNavn} (skift sti) </option>`
-=======
-function flytPanel(so) {
->>>>>>> Stashed changes
+
   return `
   
 
@@ -86,19 +80,12 @@ function flytPanel(so) {
 //
 // Returnerer: HTML som tekst.
 //
-<<<<<<< Updated upstream
-// Vigtigt: Knapperne OG panelet ligger inde i den SAMME <li class="sti-so" data-stald="${staldNavn}" data-sti="${stiNr}">.
-// Det er det, aktiverFlytKnapper bruger til at finde det rigtige panel,
-// når man klikker på en Flyt-knap.
-// ---------------------------------------------------------------------
-export function soRække(so, staldNavn, stiNr) {
-=======
+
 // Vigtigt: Knapperne OG panelet ligger inde i den SAMME <li class="sti-so">.
 // Det er det, aktiverFlytKnapper bruger til at finde det rigtige panel,
 // når man klikker på en Flyt-knap.
 // ---------------------------------------------------------------------
-export function soRække(so) {
->>>>>>> Stashed changes
+export function soRække(so, staldNavn, stiNr) {
   return `
   <li class="sti-so" data-stald="${staldNavn}" data-sti="${stiNr}">
   <span class ="sti-so-navn"><strong>So ${so.id}</strong> ${so.navn ?? ""}</span>
@@ -128,12 +115,6 @@ export function soRække(so) {
 //
 // Returnerer: HTML som tekst.
 // --------------------------------------------------------------------- 
-<<<<<<< Updated upstream
-
-// 1) Find søerne i netop denne sti.
-//    En so tæller med, hvis den er aktiv OG står i denne stald OG i dette sti-nummer.
-//    (Her sammenlignes der på stald og sti, ikke på id.)
-=======
 
 // 1) Find søerne i netop denne sti.
 //    En so tæller med, hvis den er aktiv OG står i denne stald OG i dette sti-nummer.
@@ -150,7 +131,7 @@ export function stiKort(stald, stiNr, soer) {
    // 3) Lav stiens navn: første bogstav i staldens navn + nummer.
   //    "løbestald" + 4  ->  "L4"
   const stiNavn = stald.navn[0].toUpperCase() + stiNr;
->>>>>>> Stashed changes
+}
 
 //---------------NEW VERSION------------------
 
