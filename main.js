@@ -1,10 +1,22 @@
-// Samlingspunktet. Den eneste fil, index.html indlæser direkte.
-// Ved hvilken stald der er valgt, og opdaterer hele siden efter ændringer.
+// Samlingspunktet og den eneste JavaScript-fil, index.html indlæser som modul.
+// Den ved, hvilken stald der er valgt, og tegner siden igen efter hver ændring.
 
-//sådan kører det
-//   visningsfilerne (sideBar.js, sti.js, tilgangModal.js) MELDER til main, når brugeren gør noget,
-//   main.js STYRER (beder farmen og serveren om at gøre det),
-//   og opdaterUI() tegner siden igen.
+// Sådan hænger det sammen:
+//   Visningsfilerne (sideBar.js, sti.js, tilgangModal.js) melder til main.js, når brugeren gør noget.
+//   main.js beder serveren og farmen om at udføre ændringen.
+//   Til sidst tegner opdaterUI() siden igen.
+
+// Afhænger af:
+//   farm.js         - farmen med stalde og søer
+//   sideBar.js      - visSidebar
+//   sti.js          - visStald og knapperne til flyt og afgang
+//   tilgangModal.js - modalen til at tilføje en ny so
+//   soInfoModal.js  - modalen med info om en so (kører af sig selv, når den importeres)
+//   index.html      - #sti-container og #status-tekst
+//   server.js       - POST /tilgang, DELETE /soer/:id, PUT /soer/:id
+//
+// Bruges af:
+// index.html      - <script type="module" src="main.js">
 
 import { farm } from "./farm.js";
 import { visSidebar } from "./sideBar.js";
@@ -13,95 +25,108 @@ import { aktiverTilgangModal } from "./tilgangModal.js";
 import "./soInfoModal.js";
 
 // Den aktive stald som brugeren har valgt i sidebaren. Vi starter med den første stald i stald arrayet.
-//ændres af vælgStald og tilføjSo
+// Ændres af vælgStald og tilføjSo
+// Er farmen tom, er der ingen stald at vise, og så bliver den null.
 let aktivStald = farm.stalde.length > 0 ? farm.stalde[0].navn : null;
 
-//henter farmens nyeste tilstand og tegner både sidebaren og den valgte stald igen (opdaterer UI)
-//kaldes ved start (nederest i filen) og når der foretages ændringer (flytning af soer, tilføjelse af soer osv.)
+// Henter farmens nyeste tilstand og tegner både sidebaren og den valgte stald igen (opdaterer UI)-
+// Debn kaldes ved når siden starter (nederest i filen) og når der foretages ændringer (flytning af soer, tilføjelse af soer osv.)
 function opdaterUI() {
     const tilstand = farm.tilstand();
     visSidebar(tilstand, aktivStald, vælgStald);
     visStald(tilstand, aktivStald);
 }
 
-//funktion gemmer den valgte stald og opdatere siden
-//kaldes ikke herfra men af sideBar.js (vedKlik), når brugeren klikker på en stald.
+// Funktionen gemmer den valgte stald og opdaterer siden.
+// Kaldes ikke herfra men af sideBar.js (vedKlik), når brugeren klikker på en stald.
 function vælgStald(staldNavn) {
     aktivStald = staldNavn;
     opdaterUI();
 }
 
-//funktion til at tilføje en ny so, farmen tjekker reglerne og serveren gemmer soen i farm-data.json.
-//Funktionen kaldes af tilgangsModal.js (vedGem) når brugeren trykker "tilføj so" i modalen.
+// ---------- TILGANG ----------
+// Tilføjer en ny so. Den kaldes af tilgangModal.js, når brugeren trykker "Tilføj so" i modalen,
+// og resultatet sendes tilbage, så modalen kan vise en fejl eller lukke.
 async function tilføjSo(nySo) {
-    //farmen i browseren tjekker reglerne (classes.js -> farm.tilgang())
+
+    // Farmen i browseren tjekker reglerne (classes.js -> farm.tilgang()). Er de ikke overholdt, sender vi
+    // grunden tilbage til modalen og kontakter slet ikke serveren.
     const resultat = farm.tilgang(nySo.id, nySo.alder, nySo.stald, nySo.sti);
 
-    //Reglerne blev ikke overhold: grunden sendes tilbage til modalen og serveren kontaktes ikke.
-    if(!resultat.ok){
+    //Reglerne blev ikke overholdt: Grunden sendes tilbage til modalen og serveren kontaktes ikke.
+    if (!resultat.ok) {
         return resultat;
     }
-    //serveren gemmer soen (server.js -> blokken "/tilgang")
-    try{
-         const svar = await fetch("/tilgang", {
+
+    // Soen sendes til serveren, som gemmer den i farm-data.json.
+    // POST betyder, at vi opretter noget nyt, og objektet laves om til JSON-tekst.
+    try {
+        const svar = await fetch("/tilgang", {
             method: "POST",                               //POST = vi sender data
-            headers: {"Content-Type": "application/json"},//Fortæller serveren, at det er JSON data
+            headers: { "Content-Type": "application/json" },//Fortæller serveren, at det er JSON data
             body: JSON.stringify(nySo)                    //Objektet laves om til tekst. 
         });
 
-        //Serveren svare med JSON: { ok, besked } eller { ok, grund }
+        // Svarer serveren med en fejl, kaster vi den videre, så vi ender i catch nedenfor
         const svarData = await svar.json();
-        if(!svar.ok){
+        if (!svar.ok) {
             throw new Error(svarData.grund ?? "ukendt fejl fra serveren");
         }
         visStatus(resultat);
 
-    } catch(fejl) {
-        // ved denne fejl står soen på siden, men er ikke gemt i filen. Den forsvinder ved genindlæsning.
-        console.error("kunne ikke gemme soen:", fejl);
-        visStatus({ok: false, grund: `so ${nySo.id} er tilføjet, men kunne ikke gemmes i filen`});
+    } catch (fejl) {
+        // Soen står nu på siden, men er ikke gemt i filen, så den forsvinder ved genindlæsning.
+        // Det fortæller vi brugeren i statusstriben.        console.error("kunne ikke gemme soen:", fejl);
+        visStatus({ ok: false, grund: `so ${nySo.id} er tilføjet, men kunne ikke gemmes i filen` });
     }
 
-    //Skifter til stalden, hvor soen kom ind og tegner siden igen
+    // Skifter til den stald, soen kom ind i, og tegner siden igen
     aktivStald = nySo.stald;
     opdaterUI();
     return resultat;
 }
 
-//skriver farmens besked (ved success) eller grund (ved fejl) i statusstriben.
-//kaldes fra tilføjSo() 
-function visStatus(resultat){
+// Skriver farmens besked (ved success) eller grund (ved fejl) i statusstriben.
+// Kaldes fra tilføjSo() 
+function visStatus(resultat) {
     const tekst = document.querySelector("#status-tekst");
-    if(!tekst) return;
+    if (!tekst) return;
     tekst.textContent = resultat.ok ? `✓ ${resultat.besked}` : `✗ ${resultat.grund}`;
 }
 
-//----------------------------------//
-// KODE SOM SKAL TILFØJES
+// ---------- AFGANG ----------
+// Sletter en so. Den kaldes af sti.js, når brugeren trykker "Afgang".
+// Serveren sletter først soen i filen, og kun hvis det lykkes, slettes den også i browseren.
 async function registrerAfgang(soId) {
     try {
-        const svar = await fetch("/soer/" + soId, {method: "DELETE"})
+        const svar = await fetch("/soer/" + soId, { method: "DELETE" })
         const data = await svar.json();
-    
 
-    if (!svar.ok) {
-        console.log(data.besked);
-        return;
+        // Serveren sagde nej (fx hvis soen ikke findes), så vi ændrer ingenting
+        if (!svar.ok) {
+            visStatus({ ok: false, grund: data.besked})
+            return;
+        }
+
+        // Soen er slettet på serveren, så den slettes også i browserens farm, og siden tegnes igen
+        const resultat = farm.afgang(soId)
+        visStatus(resultat)
+        opdaterUI();
+
+    } catch (error) {
+        // Vi ender her, hvis serveren slet ikke svarede, fx fordi den ikke kører
+        visStatus({ ok: false, grund: "Kunne ikke kontakte serveren"})
     }
-
-    farm.afgang(soId)
-    console.log(data.besked)
-    opdaterUI();
-} catch (error) {
-    console.error("Kunne ikke kontakte serveren", error)
 }
-}
-//----------------------------------//
 
-
-// FLYT: flytter soen på serveren, og kun hvis det lykkes, i browseren
+// ---------- FLYT ----------
+// Flytter en so til en ny stald og/eller sti. Den kaldes af sti.js, når brugeren trykker "Flyt so".
+// Serveren flytter først soen i filen, og kun hvis det lykkes, flyttes den også i browseren.
+// Så viser siden aldrig noget, der ikke er gemt.
 async function registrerFlyt(soId, stald, sti) {
     try {
+        // PUT betyder, at vi opdaterer en so, der allerede findes.
+        // Id'et står i adressen, og den nye placering sendes som JSON.
         const svar = await fetch("/soer/" + soId, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -109,20 +134,28 @@ async function registrerFlyt(soId, stald, sti) {
         });
         const data = await svar.json();
 
+        // Serveren afviste flytningen (fx fordi stien er fuld), så grunden vises i statusstriben
         if (!svar.ok) {
             visStatus({ ok: false, grund: data.besked });
             return;
         }
 
+        // Flytningen er gemt, så soen flyttes også i browserens farm.
+        // farm.flyt giver en besked som "So 1015 flyttet fra ... til ...", der vises i statusstriben.
         const resultat = farm.flyt(soId, stald, sti);
         visStatus(resultat);
         opdaterUI();
 
     } catch (error) {
+        // Vi ender her, hvis serveren slet ikke svarede, fx fordi den ikke kører
         visStatus({ ok: false, grund: "Kunne ikke kontakte serveren" });
     }
 }
 
+// ---------- START ----------
+// Kobler knapperne og modalen til funktionerne ovenfor og tegner siden første gang.
+// Flyt-knapperne og tilgang-modalen får en funktion, der henter farmens nyeste tilstand,
+// så de altid viser de rigtige ledige pladser, også efter en ændring.
 aktiverFlytKnapper(document.querySelector("#sti-container"), () => farm.tilstand());
 aktiverTilgangModal(tilføjSo, () => farm.tilstand());
 aktiverAfgangKnapper(document.querySelector("#sti-container"), registrerAfgang);

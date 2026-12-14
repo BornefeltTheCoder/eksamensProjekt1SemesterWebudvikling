@@ -1,3 +1,16 @@
+// Klasserne og reglerne for farmen: So, Stald, Regler og Farm.
+// Alle ændringer af farmen (flyt, tilgang og afgang) går gennem Farm, som tjekker reglerne først.
+// Filen bruges både i browseren og på serveren, så reglerne kun står ét sted.
+//
+// Afhænger af:
+//   ingen andre filer
+//
+// Bruges af:
+//   farm.js          - Farm, Stald, So (farmen i browseren)
+//   server.js        - Farm, Stald, So (farmen på serveren)
+//   sti.js           - Regler.tilladteFlytninger
+//   tilgangModal.js  - Regler.tilladteTilgange
+
 // So med placering (stald + sti. disse udregnes fra søerne).
 export class So {
   constructor(id, alder, stald, sti) {

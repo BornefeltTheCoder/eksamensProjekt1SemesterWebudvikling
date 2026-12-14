@@ -1,20 +1,29 @@
-//sidebar.js står for at tegne sidebaren og vise en liste over stalde samt- farmens nøgletal. 
-//Sidebaren gemmer ikke noget data. Den viser kun hvad der er i farmen. Sidebaren kaldes i main.js
+// sideBar.js
+// Tegner sidebaren med listen over stalde og farmens nøgletal ("Farm i alt").
+// Sidebaren gemmer ingen data selv. Den viser kun det, der står i farmens tilstand.
+//
+// Afhænger af:
+//   index.html  - #sidebar-nav ul og #farm-tal
+//   images/     - lade.png (ikonet ved hver stald)
+//
+// Bruges af:
+//   main.js     - visSidebar
 
-//funktion som tegner sidebaren med stalde og farmens nøgletal. vedKlik er main.js' funktion som kaldes ved klik på en stald i sidebaren.
+// Tegner hele sidebaren: listen over stalde og farmens nøgletal.
+// vedKlik er main.js' funktion vælgStald, som kaldes, når der klikkes på en stald.
 export function visSidebar(tilstand, aktivStald, vedKlik) {
     visStalde(tilstand.stalde, aktivStald, vedKlik);
     visTotal(tilstand.total);
 }
 
-//funktion som bygger listen af stalde udfra de data main.js sender.
+// Funktion som bygger listen af stalde udfra de data main.js sender.
 function visStalde(stalde, aktivStald, vedKlik) {
     const sidebarListe = document.querySelector("#sidebar-nav ul");
 
-    //tømmer listen for indhold, så de ikke bliver tilføjet flere gange
+    // Tømmer listen for indhold, så de ikke bliver tilføjet flere gange
     sidebarListe.innerHTML = "";
 
-    //opretter et li Element med et link for hver stald i farmen.
+    // Opretter et li Element med et link for hver stald i farmen.
     for(const stald of stalde){
         const listedElemenet = document.createElement("li");
         const staldLink  = document.createElement("a");
@@ -22,13 +31,13 @@ function visStalde(stalde, aktivStald, vedKlik) {
         staldLink.href = "#"
         staldLink.className = "stald"
 
-        //tjekker om staldens navn er den aktive stald, og tilføjer aria-current og active class hvis det er tilfældet.
+        // Tjekker om staldens navn er den aktive stald, og tilføjer aria-current og active class hvis det er tilfældet.
         if(stald.navn === aktivStald){
             staldLink.setAttribute("aria-current", "true");
             staldLink.classList.add("active");
         }
 
-        //indholdet i linket - icon, staldnavn og nøgletal.
+        // Indholdet i linket - icon, staldnavn og nøgletal.
         staldLink.innerHTML = `
             <img src="images/lade.png" alt="ladeLogo">
             <div>
@@ -37,7 +46,7 @@ function visStalde(stalde, aktivStald, vedKlik) {
             </div>
         `;
 
-        //Ved klik: stopper browserens default (scroll til toppen) og kalder main.js' funktion vedKlik med staldens navn som argument.
+        // Ved klik: stopper browserens default (scroll til toppen) og kalder main.js' funktion vedKlik med staldens navn som argument.
         staldLink.addEventListener("click", function(event){
             event.preventDefault();
             vedKlik(stald.navn);
@@ -48,8 +57,8 @@ function visStalde(stalde, aktivStald, vedKlik) {
     }
 }
 
-//funktion som udfylder "farmen i alt" nederes i sidebaren med totalerne fra tilstand() i farm.js. 
-//Den kaldes fra visSidebar() som main.js kalder når der skal opdateres UI.
+// Funktion som udfylder "farmen i alt" nederes i sidebaren med totalerne fra tilstand() i farm.js. 
+// Den kaldes fra visSidebar() som main.js kalder når der skal opdateres UI.
   function visTotal(total) {
         document.querySelector("#farm-tal").innerHTML = `
             <h2>Farm i alt</h2>

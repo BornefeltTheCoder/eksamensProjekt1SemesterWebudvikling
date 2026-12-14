@@ -1,4 +1,19 @@
-import { farm } from "./farm.js";       // den samme farm som resten af appen bruger
+// soInfoModal.js
+// Viser en modal med oplysninger om en so, når man klikker på soen i en sti.
+// Filen kører af sig selv, når main.js importerer den. Den laver selv sin modal
+// og sætter selv sin klik-lytter op, så hverken index.html eller main.js skal ændres.
+//
+// Afhænger af:
+//   farm.js     - farmen med stalde og søer
+//   classes.js  - So.alderIMaaneder (via farm.js)
+//   index.html  - #sti-container
+//   style.css   - #so-info-modal, .so-info-luk og .so-info-liste
+//
+// Bruges af:
+//   main.js     - import "./soInfoModal.js"
+
+// Den samme farm, som resten af appen bruger, så modalen altid viser soens nyeste placering
+import { farm } from "./farm.js";     
 
 // ---------- Opret selve modalen (index.html røres ikke) ----------
 // Markup'en er fast tekst uden brugerdata, så innerHTML er sikkert her.

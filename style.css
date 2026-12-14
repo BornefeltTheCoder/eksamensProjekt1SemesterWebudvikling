@@ -176,7 +176,10 @@ nav ul {
   outline-offset: -3px;
 }
 
-.stald[aria-current="true"] { background: #566A74; }
+.stald[aria-current="true"] { 
+  background: #566A74; 
+  box-shadow: inset 4px 0 0 white;
+}
 
 .stald img { width: 56px; }
 

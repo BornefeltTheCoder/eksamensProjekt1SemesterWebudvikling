@@ -13,18 +13,19 @@
 
 <body>
 
+  <!-- Login/registrering: vises af script.js, hvis brugeren ikke er logget ind -->
   <dialog id="lock-screen">
     <div class="modal-content">
-      <h2>Registrer dig her</h2>
+      <h2>Registrer dig eller log ind</h2>
       <p>Indtast venligst et brugernavn.</p>
       <input id="input-field" type="text">
       <p id="warning-text"></p>
-      <button id="unlock-btn" class="btn btn--primary">Bekræft</button>
+      <button id="unlock-btn" class="btn btn--primary">Registrer</button>
       <button id="login-btn" class="btn btn--secondary">Log Ind</button>
     </div>
   </dialog>
 
-  <!-- Tilføj so Modal start -->
+  <!-- Tilføj so: åbnes af tilgangModal.js -->
   <dialog id="tilgang-modal">
     <form id="tilgang-form">
       <h2>tilføj ny so</h2>
@@ -50,12 +51,11 @@
       </div>
     </form>
   </dialog>
-
   <!-- Tilføj so Modal end -->
 
   <div class="layout">
 
-    <!-- Navigationen (sidebaren) start -->
+    <!-- Sidebar: stalde og farmens nøgletal (udfyldes af sideBar.js) -->
     <aside class="sidebar">
       <header class="sidebar-top">
         <p class="logo">Sofarm</p>
@@ -64,16 +64,10 @@
 
       <nav id="sidebar-nav">
         <ul>
-          <!-- her bliver vores stald liste sat ind -->
         </ul>
       </nav>
 
-      <section class="farm-tal" id="farm-tal">
-        <!-- <h2>Farmen i alt</h2>
-        <p>Antal søer <span>62</span></p>
-        <p>Antal stier <span>24</span></p>
-        <p>Ledige pladser <span>28</span></p> -->
-      </section>
+      <section class="farm-tal" id="farm-tal"> </section>
     </aside>
     <!-- Navigationen (sidebaren) end -->
 
@@ -91,11 +85,8 @@
         <p id="status-tekst">Opdateringer på dine søer</p>
       </div>
 
-      <!-- 3 Ny linje -->
-      <!-- <p id="flyt-besked" class="flyt-besked" role="status"></p> -->
-
       <section class="stier" id="sti-container">
-        <!-- stierne kommer her -->
+      <!-- Stierne i den valgte stald (udfyldes af sti.js) -->
       </section>
     </main>
 
@@ -103,8 +94,6 @@
 
   <script src="script.js"></script>
   <script type="module" src="main.js"></script>
-
-  <!-- <script type="module" src="test.js"></script> -->
 </body>
 
 </html>

@@ -1,13 +1,16 @@
-//farm står for at holde styr på staldene og søerne. Den holder styr på hvor mange søer der er i hver stald og sti, samt farmens samlede nøgletal. Den har ingen UI, men bruges af main.js til at opdatere UI'et.
+// Farm står for at holde styr på staldene og søerne. 
+// Den holder styr på hvor mange søer der er i hver stald og sti, samt farmens samlede nøgletal. 
+// Den har ingen UI, men bruges af main.js til at opdatere UI'et.
 
 import {Farm, Stald, So} from "./classes.js";
 
 let data;
 
-//try/catch statement hvis filen ikke kan hentes eller ikke er gyldig JSON, fortsætter vi med en tom farm, så appen ikke går ned, fejl skrives i consol 
+// try/catch statement hvis filen ikke kan hentes eller ikke er gyldig JSON, 
+// fortsætter vi med en tom farm, så appen ikke går ned, fejl skrives i consol 
 try {
 
-//henter JSON-filen, await får alle filer, der importerer farm til at vente, til dataene er klar. 
+// Henter JSON-filen, await får alle filer, der importerer farm til at vente, til dataene er klar. 
 const hentData = await fetch("./farm-data.json", {cache: "no-store"}); //cache: "no-store" sikre at nye soer kommer med efter genindlæsningen.
 
 if (!hentData.ok){

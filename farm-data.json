@@ -25,68 +25,44 @@
     {
       "id": 1016,
       "alder": "2025-02-14",
-      "stald": "løbestald",
-      "sti": 1
-    },
-    {
-      "id": 1017,
-      "alder": "2025-03-22",
-      "stald": "løbestald",
-      "sti": 2
-    },
-    {
-      "id": 1020,
-      "alder": "2025-05-30",
-      "stald": "løbestald",
+      "stald": "drægtighedsstald",
       "sti": 1
     },
     {
       "id": 1021,
       "alder": "2024-03-12",
-      "stald": "løbestald",
-      "sti": 2
+      "stald": "drægtighedsstald",
+      "sti": 1
     },
     {
       "id": 1022,
       "alder": "2024-04-25",
-      "stald": "løbestald",
-      "sti": 2
+      "stald": "drægtighedsstald",
+      "sti": 1
     },
     {
       "id": 1023,
       "alder": "2024-05-09",
-      "stald": "løbestald",
-      "sti": 2
+      "stald": "drægtighedsstald",
+      "sti": 1
     },
     {
       "id": 1024,
       "alder": "2024-06-21",
-      "stald": "løbestald",
-      "sti": 3
-    },
-    {
-      "id": 1025,
-      "alder": "2024-07-14",
-      "stald": "løbestald",
+      "stald": "drægtighedsstald",
       "sti": 4
     },
     {
       "id": 1026,
       "alder": "2024-08-02",
-      "stald": "løbestald",
-      "sti": 4
+      "stald": "drægtighedsstald",
+      "sti": 2
     },
     {
       "id": 1027,
       "alder": "2024-09-18",
-      "stald": "løbestald",
-      "sti": 5
-    },
-    {
-      "id": 1028,
-      "alder": "2024-10-27",
-      "stald": "løbestald",
-      "sti": 6
+      "stald": "drægtighedsstald",
+      "sti": 1
     },
     {
       "id": 1029,
@@ -97,8 +73,8 @@
     {
       "id": 1030,
       "alder": "2023-12-16",
-      "stald": "drægtighedsstald",
-      "sti": 1
+      "stald": "farestald",
+      "sti": 4
     },
     {
       "id": 1031,
@@ -117,12 +93,6 @@
       "alder": "2024-03-30",
       "stald": "farestald",
       "sti": 2
-    },
-    {
-      "id": 1034,
-      "alder": "2024-04-11",
-      "stald": "drægtighedsstald",
-      "sti": 3
     },
     {
       "id": 1035,
@@ -147,12 +117,6 @@
       "alder": "2023-10-19",
       "stald": "farestald",
       "sti": 2
-    },
-    {
-      "id": 1039,
-      "alder": "2023-08-24",
-      "stald": "farestald",
-      "sti": 3
     },
     {
       "id": 1041,
