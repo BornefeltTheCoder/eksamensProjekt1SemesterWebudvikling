@@ -27,8 +27,8 @@ import { Regler } from "./classes.js";
 function flytPanel(so, staldNavn) {
   const tilladte = Regler.tilladteFlytninger[staldNavn] ?? [];
 
-  const staldValg = tilladte.map(navn => `<option value="${navn}">${navn}</option>`).join("")
-    + `<option value="${staldNavn}">${staldNavn} (skift sti) </option>`
+const staldValg = tilladte.map(navn => `<option value="${navn}">${navn[0].toUpperCase() + navn.slice(1)}</option>`).join("")
+  + `<option value="${staldNavn}">${staldNavn[0].toUpperCase() + staldNavn.slice(1)} (skift sti)</option>`;
 
   return `
   <div class="sti-panel" hidden>

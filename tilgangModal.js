@@ -37,8 +37,8 @@ export function aktiverTilgangModal(vedGem, hentTilstand) {
     // ledige pladser der er i hver. Bagefter udfyldes stierne for den valgte stald.
     function udfyldStalde() {
         const tilladte = hentTilstand().stalde.filter(s => Regler.tilladteTilgange.includes(s.navn));
-        staldSelect.innerHTML = tilladte.map(s => `<option value="${s.navn}">${s.navn} (${s.kapacitet - s.antalSoer} ledige)</option>`)
-            .join("");
+       staldSelect.innerHTML = tilladte.map(s => `<option value="${s.navn}">${s.navn[0].toUpperCase() + s.navn.slice(1)} (${s.kapacitet - s.antalSoer} ledige)</option>`)
+    .join("");
         udfyldStier();
     }
 

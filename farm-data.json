@@ -1,22 +1,22 @@
 {
   "stalde": [
     {
-      "navn": "Gyltestald",
+      "navn": "gyltestald",
       "antalStier": 6,
       "stiKapacitet": 4
     },
     {
-      "navn": "Løbestald",
+      "navn": "løbestald",
       "antalStier": 6,
       "stiKapacitet": 4
     },
     {
-      "navn": "Drægtighedsstald",
+      "navn": "ddrægtighedsstald",
       "antalStier": 6,
       "stiKapacitet": 6
     },
     {
-      "navn": "Farestald",
+      "navn": "farestald",
       "antalStier": 6,
       "stiKapacitet": 4
     }

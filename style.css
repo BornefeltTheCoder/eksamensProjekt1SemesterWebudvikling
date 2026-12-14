@@ -459,3 +459,8 @@ dialog::backdrop {
 }
 .so-info-liste dt { font-weight: 600; }
 .so-info-liste dd { margin: 0; }
+
+#stald-title,
+.stald h2 {
+  text-transform: capitalize;
+}
