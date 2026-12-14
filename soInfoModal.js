@@ -56,7 +56,7 @@ function visSoInfo(soId) {
     ["Øremærke (ID)", String(so.id)],
     ["Fødselsdato", so.alder],     
     ["Alder", `${so.alderIMaaneder()} måneder`],
-    ["Stald", so.stald],
+    ["Stald", so.stald[0].toUpperCase() + so.stald.slice(1)],
     ["Sti", stiNavn],
     ["Kapacitet i stien", `${antalISti}/${kapacitet} søer`]
   ];

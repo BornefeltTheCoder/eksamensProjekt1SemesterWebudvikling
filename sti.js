@@ -70,7 +70,7 @@ export function soRække(so, staldNavn, stiNr) {
 
   <button type = "button" class="btn btn--afgang"
         data-handling="afgang" data-so-id="${so.id}"
-        aria-label="Afgang for so ${so.id}">Afgang</button>
+        aria-label="Afgang for so ${so.id}">⊗ Afgang</button>
 
         ${flytPanel(so, staldNavn)}
   </li>
