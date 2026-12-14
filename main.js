@@ -94,8 +94,34 @@ function visStatus(resultat) {
     tekst.textContent = resultat.ok ? `✓ ${resultat.besked}` : `✗ ${resultat.grund}`;
 }
 
-// ---------- AFGANG ----------
-// Sletter en so. Den kaldes af sti.js, når brugeren trykker "Afgang".
+// ---------- AFGANG ---------- //
+
+// ---------- AFGANG del 1: bekræftelsesdialog ----------
+const afgangDialog = document.querySelector("#afgang-dialog");
+let valgtSoId = null;
+
+// Kaldes, når brugeren trykker "Afgang". Spørger kun, sletter ikke endnu.
+function bekraeftAfgang(soId) {
+    valgtSoId = soId;
+    document.querySelector("#afgang-titel").textContent = `Registrer afgang for so ${soId}?`;
+    afgangDialog.showModal();
+}
+
+// Annuller: luk dialogen, intet slettes
+document.querySelector("#afgang-annuller").addEventListener("click", () => {
+    afgangDialog.close();
+    valgtSoId = null;
+});
+
+// Bekræft: luk dialogen, og kør den eksisterende sletning
+document.querySelector("#afgang-ok").addEventListener("click", () => {
+    afgangDialog.close();
+    registrerAfgang(valgtSoId);
+    valgtSoId = null;
+});
+
+// ---- afgang del 2: egentlig sletning ---- // 
+// Sletter en so. Den kaldes, når brugeren har bekræftet i dialogen.
 // Serveren sletter først soen i filen, og kun hvis det lykkes, slettes den også i browseren.
 async function registrerAfgang(soId) {
     try {
@@ -158,6 +184,6 @@ async function registrerFlyt(soId, stald, sti) {
 // så de altid viser de rigtige ledige pladser, også efter en ændring.
 aktiverFlytKnapper(document.querySelector("#sti-container"), () => farm.tilstand());
 aktiverTilgangModal(tilføjSo, () => farm.tilstand());
-aktiverAfgangKnapper(document.querySelector("#sti-container"), registrerAfgang);
+aktiverAfgangKnapper(document.querySelector("#sti-container"), bekraeftAfgang);
 aktiverBekræftKnapper(document.querySelector("#sti-container"), registrerFlyt);
 opdaterUI();
