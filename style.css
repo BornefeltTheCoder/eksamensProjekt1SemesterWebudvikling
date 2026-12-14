@@ -464,3 +464,23 @@ dialog::backdrop {
 .stald h2 {
   text-transform: capitalize;
 }
+
+/* ===== STATUSBAR: blikfang ved opdatering ===== */
+.status-bar.opdateret {
+  animation: status-fade 2.4s ease-in-out;
+}
+
+@keyframes status-fade {
+  0% {
+    background-color: var(--color-secondary);
+    color: white;
+  }
+  10% {
+    background-color: var(--color-secondary);
+    color: white;
+  }
+  100% {
+    background-color: var(--color-header-bg-soft);
+    color: var(--color-header-text);
+  }
+}

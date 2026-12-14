@@ -87,11 +87,17 @@ async function tilføjSo(nySo) {
 }
 
 // Skriver farmens besked (ved success) eller grund (ved fejl) i statusstriben.
-// Kaldes fra tilføjSo() 
+//kaldes fra tilføjSo()
 function visStatus(resultat) {
     const tekst = document.querySelector("#status-tekst");
     if (!tekst) return;
     tekst.textContent = resultat.ok ? `✓ ${resultat.besked}` : `✗ ${resultat.grund}`;
+
+    // Blikfang: genstart puls-animationen hver gang striben opdateres
+    const bar = document.querySelector(".status-bar");
+    bar.classList.remove("opdateret");
+    void bar.offsetWidth;   // tvinger browseren til at registrere fjernelsen
+    bar.classList.add("opdateret");
 }
 
 // ---------- AFGANG ---------- //
