@@ -1,15 +1,36 @@
 :root {
-  --color-primary: #34454C;
-  --color-secondary: #526B75;
-  --color-disabled: #C8D1D5;
-  --color-flyt-text: #2E5E1F;
-  --color-flyt-border: #3F7D2B;
-  --color-afgang-text: #9A3412;
-  --color-neutral-border: #C9C6C2;
-  --color-header-bg: #B5DECC;
-  --color-header-bg-soft: rgb(181 222 204 / 50%);
-  --color-header-text: #34454C;
-  --dialog-background: #FFFFFF;
+  /* Baggrunde */
+  --color-header-background: #B5DECC;
+  --color-statusbar-background: #D4EBE0;
+  --color-page-background: #F2F7F4;
+  --color-card-background: #FFFFFF;
+
+  /* Sidebar */
+  --color-sidebar-background: #37444B;
+  --color-sidebar-dark: #2B363C;
+  --color-sidebar-hover: #42515A;
+  --color-sidebar-selected: #566A74;
+
+  /* Tekst */
+  --color-text-dark: #34454C;
+  --color-text-light: #FFFFFF;
+
+  /* Knapper */
+  --color-button-primary: #34454C;
+  --color-button-secondary: #526B75;
+  --color-button-flyt: #2E5E1F;
+  --color-button-afgang: #9A3412;
+  --color-button-disabled: #C8D1D5;
+  --color-button-flyt-hover: #EAF3E6;
+  --color-button-afgang-hover: #FBEAE5;
+  --color-button-annuller-hover: #E8EEF1;
+
+  /* Kanter og fokus */
+  --color-border: #C9C6C2;
+  --color-input-border: #8C8883;
+  --color-focus: #A3CFAD;
+
+  /* Modal */
   --dialog-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   --dialog-backdrop: rgba(0, 0, 0, 0.7);
 }
@@ -18,8 +39,8 @@
 body {
   margin: 0;
   font-family: "Inter", sans-serif;
-  background: #F2F7F4;
-  color: #37444B;
+  background: var(--color-page-background);
+  color: var(--color-text-dark);
 }
 
 /* ---------- Layout ---------- */
@@ -54,8 +75,8 @@ main {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: var(--color-header-bg);
-  color: var(--color-header-text);
+  background-color: var(--color-header-background);
+  color: var(--color-text-dark);
 }
 
 .header-text h1 { margin: 0; }
@@ -66,8 +87,8 @@ main {
   align-items: center;
   min-height: 2rem;
   padding: 0 2rem;
-  background-color: var(--color-header-bg-soft);
-  color: var(--color-header-text);
+  background-color: var(--color-statusbar-background);
+  color: var(--color-text-dark);
 }
 
 .status-bar p {
@@ -94,31 +115,41 @@ main {
   cursor: pointer;
 }
 
-.btn--primary   { background-color: var(--color-primary);   color: white; }
-.btn--secondary { background-color: var(--color-secondary); color: white; }
+.btn--primary   { background-color: var(--color-button-primary);   color: var(--color-text-light); }
+.btn--secondary { background-color: var(--color-button-secondary); color: var(--color-text-light); }
 
 .btn--flyt {
-  background-color: white;
-  color: var(--color-flyt-text);
-  border-color: var(--color-flyt-border);
+  background-color: var(--color-card-background);
+  color: var(--color-button-flyt);
+  border-color: var(--color-button-flyt);
 }
 
 .btn--afgang,
 .btn--annuller {
-  background-color: white;
-  border-color: var(--color-neutral-border);
+  background-color: var(--color-card-background);
+  border-color: var(--color-border);
   font-weight: 400;
 }
 
-.btn--afgang   { color: var(--color-afgang-text); }
-.btn--annuller { color: var(--color-primary); }
+.btn--afgang   { color: var(--color-button-afgang); }
+.btn--annuller { color: var(--color-text-dark); }
 
 .btn:disabled {
-  background-color: var(--color-disabled);
-  color: white;
+  background-color: var(--color-button-disabled);
+  color: var(--color-text-dark);
   border-color: transparent;
   cursor: not-allowed;
 }
+
+.btn--primary:hover:not(:disabled)  { background-color: var(--color-button-secondary); }
+.btn--primary:active:not(:disabled) { background-color: var(--color-sidebar-dark); }
+
+.btn--flyt:hover:not(:disabled),
+.btn--afgang:hover:not(:disabled),
+.btn--annuller:hover:not(:disabled) { border-color: currentColor; }
+.btn--flyt:hover:not(:disabled)     { background-color: var(--color-button-flyt-hover); }
+.btn--afgang:hover:not(:disabled)   { background-color: var(--color-button-afgang-hover); }
+.btn--annuller:hover:not(:disabled) { background-color: var(--color-button-annuller-hover); }
 
 /* ---------- Sidebar ---------- */
 
@@ -126,20 +157,20 @@ main {
   width: 300px;
   flex-shrink: 0;
   min-height: 100vh;
-  background: #37444B;
-  color: white;
+  background: var(--color-sidebar-background);
+  color: var(--color-text-light);
   display: flex;
   flex-direction: column;
 }
 
 .sidebar-top {
-  background: #2B363C;
+  background: var(--color-sidebar-dark);
   padding: 24px;
 }
 
 .sidebar-top p {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .sidebar-top .logo {
@@ -148,7 +179,7 @@ main {
   font-weight: bold;
 }
 
-.sidebar-top a { color: white; }
+.sidebar-top a { color: var(--color-text-light); }
 
 /* Navigationen skubber "Farmen i alt" ned i bunden */
 nav { flex: 1; }
@@ -164,28 +195,28 @@ nav ul {
   align-items: center;
   gap: 18px;
   padding: 14px 24px;
-  border-bottom: 1px solid #2B363C;
-  color: white;
+  border-bottom: 1px solid var(--color-sidebar-dark);
+  color: var(--color-text-light);
   text-decoration: none;
 }
 
-.stald:hover { background: #42515A; }
+.stald:hover { background: var(--color-sidebar-hover); }
 
 .stald:focus-visible {
-  outline: 3px solid #A3CFAD;
+  outline: 3px solid var(--color-focus);
   outline-offset: -3px;
 }
 
 .stald[aria-current="true"] { 
-  background: #566A74; 
-  box-shadow: inset 4px 0 0 white;
+  background: var(--color-sidebar-selected);
+  box-shadow: inset 4px 0 0 var(--color-text-light);
 }
 
 .stald img { width: 56px; }
 
 .stald h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .stald p {
@@ -194,13 +225,13 @@ nav ul {
 }
 
 .farm-tal {
-  background: #2B363C;
+  background: var(--color-sidebar-dark);
   padding: 20px 24px;
 }
 
 .farm-tal h2 {
   margin: 0 0 10px;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .farm-tal p {
@@ -225,7 +256,7 @@ nav ul {
   align-items: center;
   gap: 8px;
   padding: 8px 0;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--color-border);
   flex-wrap: wrap;
 }
 
@@ -260,9 +291,9 @@ nav ul {
 
 .sti-kort {
   padding: 16px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: white;
+  background: var(--color-card-background);
   font-family: Inter, sans-serif;
 }
 
@@ -279,7 +310,7 @@ nav ul {
 }
 
 .sti-fuld {
-  color: #9a3412;
+  color: var(--color-button-afgang);
   font-weight: bold;
 }
 
@@ -287,7 +318,7 @@ nav ul {
   width: 100%;
   box-sizing: border-box;
   padding: 14px;
-  border: 2px solid #34454c;
+  border: 2px solid var(--color-text-dark);
   border-radius: 8px;
 }
 
@@ -321,8 +352,8 @@ dialog {
   border: none;
   border-radius: 8px;
   box-shadow: var(--dialog-shadow);
-  background: var(--dialog-background);
-  color: var(--text-color);
+  background: var(--color-card-background);
+  color: var(--color-text-dark);
   max-width: 400px;
   min-width: 250px;
   text-align: center;
@@ -337,6 +368,8 @@ dialog h2,
 dialog p {
   padding: .5rem 0;
 }
+
+dialog h2 { font-size: 18px; }
 
 /* STYLING AF DEN LÅSTE BAGGRUND */
 
@@ -356,7 +389,7 @@ dialog::backdrop {
   padding: 28px;
   border-radius: 12px;
   text-align: left;
-  color: var(--text-color);
+  color: var(--color-text-dark);
 }
 
 #tilgang-modal[open] {
@@ -370,8 +403,8 @@ dialog::backdrop {
 #tilgang-modal h2 {
   margin: 0 0 20px;
   padding: 0;
-  font-size: 1.25rem;
-  color: var(--color-primary);
+  font-size: 18px;
+  color: var(--color-text-dark);
 }
 
 #tilgang-form label {
@@ -390,9 +423,9 @@ dialog::backdrop {
   box-sizing: border-box;
   height: 2.5rem;                         
   padding: 0 10px;
-  border: 1px solid var(--color-neutral-border);
-  border-radius: 6px;                     
-  background: var(--dialog-background);
+  border: 1px solid var(--color-input-border);
+  border-radius: 6px;
+  background: var(--color-card-background);
   font: inherit;
   font-weight: 400;
   color: inherit;
@@ -402,13 +435,13 @@ dialog::backdrop {
 #tilgang-form input:focus,
 #tilgang-form select:focus {
   outline: none;
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 0 3px var(--color-header-bg-soft);
+  border-color: var(--color-button-secondary);
+  box-shadow: 0 0 0 3px var(--color-statusbar-background);
 }
 
 /* Fulde stier i dropdownen */
 #tilgang-form option:disabled {
-  color: var(--color-disabled);
+  color: var(--color-button-disabled);
 }
 
 /* Knapperne i bunden, højrestillet */
@@ -423,7 +456,7 @@ dialog::backdrop {
 
 /* Rækker i stierne kan klikkes */
 .sti-so { cursor: pointer; }
-.sti-so:hover { background: rgb(181 222 204 / 25%); }
+.sti-so:hover { background: var(--color-page-background); }
 
 /* Bygger på den eksisterende dialog-styling (baggrund, skygge, slør, runde hjørner).
    Her overstyres kun det, der er særligt for denne modal. */
@@ -464,7 +497,6 @@ dialog::backdrop {
 .stald h2 {
   text-transform: capitalize;
 }
-
 /* ===== STATUSBAR: blikfang ved opdatering ===== */
 .status-bar.opdateret {
   animation: status-fade 2.4s ease-in-out;
@@ -472,15 +504,15 @@ dialog::backdrop {
 
 @keyframes status-fade {
   0% {
-    background-color: var(--color-secondary);
-    color: white;
+    background-color: var(--color-button-secondary);
+    color: var(--color-text-light);
   }
   10% {
-    background-color: var(--color-secondary);
-    color: white;
+    background-color: var(--color-button-secondary);
+    color: var(--color-text-light);
   }
   100% {
-    background-color: var(--color-header-bg-soft);
-    color: var(--color-header-text);
+    background-color: var(--color-statusbar-background);
+    color: var(--color-text-dark);
   }
 }

@@ -39,7 +39,7 @@ function visStalde(stalde, aktivStald, vedKlik) {
 
         // Indholdet i linket - icon, staldnavn og nøgletal.
         staldLink.innerHTML = `
-            <img src="images/lade.png" alt="ladeLogo">
+            <img src="images/lade.png" alt="">
             <div>
                 <h2>${stald.navn}</h2>
                 <p>${stald.antalSoer}/${stald.kapacitet} søer · ${stald.antalStier} stier</p>
